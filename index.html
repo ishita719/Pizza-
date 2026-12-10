@@ -1,0 +1,1099 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Fraser Hearth Pizzeria</title>
+<meta name="claude:search" content="A complete website for a wood-fired pizzeria in Surrey, BC, with a video hero, an animated emblem logo, a video reel, ingredient photos, a menu with food photos, a realistic build-your-own pizza that bakes in an animated oven, a party planner, an order tracker, sample reviews, locations and catering. Dark firelit restaurant look with scroll animations and parallax.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display&family=DM+Sans:opsz,wght@9..40,400;9..40,500;9..40,700&display=swap" rel="stylesheet">
+<style>
+/* VOICE occasion: a neighbourhood pizzeria's website, warm and hungry, confident
+   IDEA a premium wood-fired pizzeria at night: firelight, embers, a printed menu card's serif
+   PICTURE full-bleed photo of pizzas beside an open fire, a looping oven video, a photo gallery; the builder redraws a pizza live as toppings drop on
+   COLOUR tomato red field, oven charcoal, basil green support, mozzarella white panels, crust gold accent
+   TYPE DM Serif Display (menu-card serif) + DM Sans
+   LAYOUT laptop: title band across top, oven scene full width below with order buttons; phone: title, scene, buttons, then sections */
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#16110f);--ink:light-dark(#1d1512,#f6eee8);--mute:light-dark(#6b5a52,#bfaea4);--red:light-dark(#c8261b,#8f1a12);--red2:light-dark(#a51d14,#6e130d);--coal:#221a17;--basil:light-dark(#2e7a34,#5bb662);--gold:#f2b23a;--panel:light-dark(#fff,#211915);--line:light-dark(#ecdcd3,#3a2d27);--soft:light-dark(#fbf1ec,#1e1714)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;scroll-padding-top:76px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 "DM Sans",system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:"DM Serif Display",Georgia,serif;font-weight:400;line-height:1.05;letter-spacing:-.01em;text-wrap:balance;margin:0}
+h2{font-size:clamp(32px,4.4vw,48px)}
+h3{font-size:22px}
+p{margin:0}
+a{color:inherit}
+button,input,select,textarea{font:inherit}
+.band{padding-block:clamp(36px,5vw,72px);padding-left:max(5vw,16px);padding-right:max(5vw,16px)}
+.wrap{max-width:1240px;margin:0 auto}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:46px;padding:0 20px;border-radius:999px;border:2px solid transparent;font-weight:700;cursor:pointer;text-decoration:none;white-space:nowrap;transition:transform .15s}
+.btn:active{transform:translateY(1px)}
+.btn:focus-visible,button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible,a:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
+.b-gold{background:var(--gold);color:#2a1a08}
+.b-gold:hover{background:#ffc552}
+.b-line{border-color:currentColor;background:transparent;color:inherit}
+.b-red{background:var(--red);color:#fff}
+.b-red:hover{background:var(--red2)}
+/* nav */
+nav{position:sticky;top:0;z-index:20;background:var(--coal);color:#fff}
+.nav{display:flex;align-items:center;gap:20px;max-width:1240px;margin:0 auto;padding:10px max(5vw,16px);flex-wrap:wrap}
+.logo{display:flex;align-items:center;gap:12px;text-decoration:none}
+.wm{font-family:"DM Serif Display",Georgia,serif;font-size:24px;line-height:1}
+.wm small{display:block;font-family:"DM Sans",system-ui,sans-serif;font-size:13px;opacity:.65;margin-top:3px}
+.lg{position:relative;width:48px;height:48px;flex:none}
+.lgp{position:absolute;inset:0;border-radius:50%;background:#000 url(media/logo.jpg) 31% 38%/112% auto no-repeat;box-shadow:0 0 0 2px rgba(242,178,58,.55),0 4px 14px rgba(0,0,0,.5),inset 0 0 8px rgba(0,0,0,.5);animation:spin 24s linear infinite}
+.logo:hover .lgp{animation-duration:4s}
+@keyframes spin{to{transform:rotate(360deg)}}
+.st{position:absolute;bottom:60%;width:6px;height:18px;border-radius:50%;background:rgba(255,255,255,.55);filter:blur(3px);opacity:0;animation:steam 3.2s ease-out infinite;z-index:1}
+.st{left:14px}.s2{left:22px;animation-delay:1.1s}.s3{left:30px;animation-delay:2.2s}
+@keyframes steam{0%{transform:translateY(8px) scaleX(1);opacity:0}30%{opacity:.7}100%{transform:translateY(-22px) translateX(4px) scaleX(2.2);opacity:0}}
+.links{display:flex;gap:18px;flex-wrap:wrap;margin-left:auto}
+.links a{text-decoration:none;opacity:.85;padding:6px 0}
+.links a:hover{opacity:1;text-decoration:underline;text-underline-offset:5px}
+.cartbtn{background:var(--gold);color:#2a1a08;border:0;border-radius:999px;min-height:44px;padding:0 16px;font-weight:700;cursor:pointer}
+.cartbtn b{display:inline-block;min-width:22px;background:#2a1a08;color:#fff;border-radius:99px;margin-left:6px;font-size:13px;padding:1px 6px}
+/* hero */
+.hero{position:relative;overflow:hidden;background:#1a0f0a;color:#fff;min-height:min(92svh,780px);display:grid;align-items:end}
+.hbg{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 60%;animation:kb 22s ease-in-out infinite alternate}
+@keyframes kb{from{transform:scale(1)}to{transform:scale(1.1) translate(-1.5%,-1%)}}
+.hero::after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,rgba(20,10,6,.88) 0%,rgba(20,10,6,.55) 45%,rgba(20,10,6,.1) 75%),linear-gradient(0deg,rgba(20,10,6,.85),rgba(20,10,6,0) 40%)}
+.hin{position:relative;z-index:1;width:100%;padding-top:120px}
+.htext{max-width:640px}
+.hero h1{font-size:clamp(44px,7vw,84px);margin-top:14px}
+.hero p.lead{font-size:18px;max-width:34em;opacity:.95;margin-top:16px}
+.badge{display:inline-flex;align-items:center;gap:8px;background:rgba(255,255,255,.14);backdrop-filter:blur(6px);padding:6px 14px;border-radius:99px;font-size:14px;font-weight:500}
+.dot{width:9px;height:9px;border-radius:50%;background:#4cd964;box-shadow:0 0 0 0 rgba(76,217,100,.7);animation:pulse 1.8s infinite}
+@keyframes pulse{to{box-shadow:0 0 0 10px rgba(76,217,100,0)}}
+.hcta{display:flex;gap:12px;flex-wrap:wrap;margin-top:22px}
+.hfoot{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,1fr);gap:32px;align-items:end;margin-top:48px;padding-top:24px;border-top:1px solid rgba(255,255,255,.18)}
+.hstats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));margin:0}
+.hstats>div{padding-right:20px}
+.hstats>div+div{padding-left:20px;border-left:1px solid rgba(255,255,255,.18)}
+.hstats dd{margin:0;font-family:"DM Serif Display",Georgia,serif;font-size:clamp(28px,3.4vw,42px);line-height:1.05;white-space:nowrap}
+.hstats dt{font-size:14px;opacity:.75;margin-top:4px}
+.live{background:rgba(20,10,6,.55);backdrop-filter:blur(10px);border:1px solid rgba(255,255,255,.14);border-radius:16px;padding:16px 18px}
+.lh{display:flex;align-items:center;gap:8px;font-size:14px;font-weight:700;margin-bottom:10px}
+.wt{display:grid;grid-template-columns:6.5em minmax(0,1fr) auto;gap:10px;align-items:center;font-size:14px;padding:5px 0}
+.wt i{height:4px;border-radius:4px;background:rgba(255,255,255,.15);overflow:hidden}
+.wt i b{display:block;height:100%;background:linear-gradient(90deg,#f2b23a,#ff7a2f);border-radius:4px;transition:width 1.2s ease}
+.wt em{font-style:normal;font-variant-numeric:tabular-nums;white-space:nowrap;opacity:.9}
+.emb{position:absolute;inset:0;width:100%;height:100%;z-index:1;pointer-events:none;mix-blend-mode:screen}
+.hero .hin{z-index:2}
+.svc{background:var(--coal);color:#f6eee8;border-top:3px solid #c8261b;padding:26px max(5vw,16px)}
+.sgrid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:24px}
+.si{display:flex;gap:14px;align-items:center}
+.si svg{flex:none;width:44px;height:44px;fill:none;stroke:var(--gold);stroke-width:2;stroke-linecap:round;stroke-linejoin:round;transition:transform .3s}
+.si:hover svg{transform:translateY(-3px) rotate(-6deg)}
+.si strong{display:block;font-size:16px}
+.si span{font-size:14px;opacity:.7}
+.feat{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:18px}
+.fcard{position:relative;border-radius:20px;overflow:hidden;aspect-ratio:3/4;color:#fff;cursor:pointer;border:0;padding:0;text-align:left;background:#000;display:block;width:100%}
+.fcard img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transition:transform .6s}
+.fcard:hover img,.fcard:focus-visible img{transform:scale(1.08)}
+.fcard::after{content:"";position:absolute;inset:0;background:linear-gradient(0deg,rgba(0,0,0,.8),rgba(0,0,0,0) 55%)}
+.fcard .fi{position:absolute;left:16px;right:16px;bottom:16px;z-index:1}
+.fcard .fi h3{font-size:24px}
+.fcard .fi span{display:flex;justify-content:space-between;align-items:center;margin-top:6px;font-size:15px}
+.fcard .plus{width:40px;height:40px;border-radius:50%;background:var(--gold);color:#2a1a08;display:grid;place-items:center;font-size:24px;font-weight:700;transition:transform .2s}
+.fcard:hover .plus{transform:rotate(90deg)}
+.oven{background:#1a0f0a;color:#f6eee8}
+.vgrid{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:clamp(24px,4vw,56px);align-items:center}
+.vbox{position:relative;border-radius:22px;overflow:hidden;aspect-ratio:16/9;background:#000}
+.vbox video{width:100%;height:100%;object-fit:cover;display:block}
+.steps{display:grid;gap:12px;margin-top:22px}
+.steps div{display:flex;gap:14px;align-items:center}
+.steps strong{flex:none;width:40px;height:40px;border-radius:50%;background:var(--gold);color:#2a1a08;display:grid;place-items:center;font-family:"DM Serif Display",Georgia,serif;font-size:20px}
+.gal{display:flex;gap:16px;overflow-x:auto;scroll-snap-type:x mandatory;padding-bottom:10px;scrollbar-width:thin}
+.gal figure{flex:0 0 min(78%,520px);margin:0;scroll-snap-align:start;border-radius:18px;overflow:hidden;position:relative;aspect-ratio:3/2}
+.gal img{width:100%;height:100%;object-fit:cover;display:block}
+.gal figcaption{position:absolute;left:12px;bottom:12px;background:rgba(0,0,0,.6);color:#fff;padding:4px 12px;border-radius:99px;font-size:14px}
+.rev{background:var(--soft)}
+.note{font-size:14px;background:var(--panel);border:1px dashed var(--line);border-radius:10px;padding:8px 12px}
+.rgrid{display:grid;grid-template-columns:minmax(0,260px) minmax(0,1fr);gap:24px;align-items:start}
+.rsum{background:var(--panel);border:1px solid var(--line);border-radius:18px;padding:22px;position:sticky;top:90px}
+.rsum strong{font-family:"DM Serif Display",Georgia,serif;font-size:64px;line-height:1}
+.stars{color:var(--gold);font-size:22px;letter-spacing:2px}
+.rbars{display:grid;gap:6px;margin-top:14px;font-size:14px}
+.rbar{display:grid;grid-template-columns:2.2em 1fr 2em;gap:8px;align-items:center}
+.rbar i{display:block;height:8px;border-radius:9px;background:var(--line);overflow:hidden}
+.rbar i b{display:block;height:100%;background:var(--gold);border-radius:9px;transition:width .8s}
+.rlist{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}
+.rc{background:var(--panel);border:1px solid var(--line);border-radius:18px;padding:18px;display:grid;gap:8px;align-content:start}
+.rc.new{animation:pop .5s}
+.rwho{display:flex;align-items:center;gap:10px}
+.av{width:40px;height:40px;border-radius:50%;display:grid;place-items:center;color:#fff;font-weight:700;flex:none}
+.rwho small{display:block;color:var(--mute);font-size:13px}
+.fb{margin-top:24px;background:var(--panel);border:1px solid var(--line);border-radius:18px;padding:20px;display:grid;gap:14px;max-width:760px}
+.fb label{display:grid;gap:6px;font-weight:500;font-size:15px}
+.fbrow{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
+.pick{display:flex;gap:4px}
+.pick button{width:44px;height:44px;border:0;background:none;font-size:30px;color:var(--line);cursor:pointer;transition:transform .15s,color .15s}
+.pick button.on{color:var(--gold)}
+.pick button:hover{transform:scale(1.2)}
+.pop{transform-box:fill-box;transform-origin:center;animation:pop .45s cubic-bezier(.3,1.6,.6,1) backwards}
+@keyframes pop{from{transform:scale(0) translateY(-20px);opacity:0}}
+.bump{animation:bump .4s}
+@keyframes bump{50%{transform:scale(1.25)}}
+.card{transition:transform .2s,box-shadow .2s}
+.card:hover{transform:translateY(-4px);box-shadow:0 12px 24px rgba(60,20,10,.12)}
+.card .art svg{transition:transform .8s}
+.card:hover .art svg{transform:rotate(25deg)}
+/* menu */
+.head{display:flex;justify-content:space-between;align-items:end;gap:16px;flex-wrap:wrap;margin-bottom:24px}
+.head p{color:var(--mute);max-width:40em}
+.tabs{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:20px}
+.tab{min-height:44px;padding:0 18px;border-radius:999px;border:2px solid var(--line);background:var(--panel);color:var(--ink);cursor:pointer;font-weight:700}
+.tab[aria-pressed=true]{background:var(--coal);border-color:var(--coal);color:#fff}
+:root[data-theme=dark] .tab[aria-pressed=true]{background:var(--gold);border-color:var(--gold);color:#2a1a08}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(270px,1fr));gap:18px}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:18px;padding:16px;display:grid;grid-template-rows:auto 1fr auto;gap:10px}
+.card .art{aspect-ratio:16/10;border-radius:12px;background:var(--soft);display:block;overflow:hidden}
+.card .art svg{width:78%;height:auto}
+.card .art img{width:100%;height:100%;object-fit:cover;display:block;transition:transform .6s}
+.card:hover .art img{transform:scale(1.07)}
+.card p{color:var(--mute);font-size:15px}
+.tags{display:flex;gap:6px;flex-wrap:wrap;margin-top:6px}
+.tag{font-size:13px;padding:2px 9px;border-radius:99px;background:var(--soft);color:var(--ink)}
+.tag.v{color:var(--basil)}
+.tag.h{color:var(--red)}
+.buy{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.buy select{min-height:44px;border:1px solid var(--line);border-radius:10px;background:var(--bg);color:var(--ink);padding:0 10px;font-size:16px}
+.price{font-weight:700;font-size:18px;white-space:nowrap;margin-right:auto}
+/* builder */
+.builder{background:var(--coal);color:#fff}
+.bgrid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(20px,4vw,48px);align-items:start}
+/* builder stage */
+.stage{position:sticky;top:90px;max-width:540px;width:100%;margin:0 auto;aspect-ratio:1;isolation:isolate}
+.peel{position:absolute;inset:0;animation:spin 60s linear infinite}
+.stage.baking .peel{animation-duration:6s}
+.peel>svg,.pzs{position:absolute;inset:0;width:100%;height:100%}
+.pzs{transition:transform .6s cubic-bezier(.3,1.3,.5,1),filter 1.2s}
+.pzs svg{width:100%;height:100%;display:block;overflow:visible}
+.pzs .bk{opacity:0;transition:opacity 1.4s}
+.stage.baked .pzs .bk{opacity:1}
+.stage.baked .pzs{filter:saturate(1.18) contrast(1.06) brightness(.97)}
+.drop{transform-box:fill-box;transform-origin:center;animation:drop .55s cubic-bezier(.2,.9,.3,1.25) backwards}
+@keyframes drop{from{transform:scale(2.6);opacity:0}55%{opacity:1}}
+.glow{position:absolute;inset:-6%;border-radius:50%;pointer-events:none;opacity:0;transition:opacity .6s;background:radial-gradient(closest-side,rgba(255,150,40,.0) 55%,rgba(255,110,20,.55) 78%,rgba(255,70,0,0) 100%);mix-blend-mode:screen}
+.stage.baking .glow{opacity:1;animation:flick .18s steps(2) infinite alternate}
+@keyframes flick{to{filter:brightness(1.35)}}
+.glow i{position:absolute;bottom:4%;width:18%;height:30%;border-radius:50% 50% 20% 20%;background:radial-gradient(ellipse at 50% 90%,#fff3b0,#ffb02e 35%,rgba(255,80,0,0) 70%);filter:blur(6px);animation:fire .5s ease-in-out infinite alternate}
+.glow i:nth-child(1){left:22%}.glow i:nth-child(2){left:41%;animation-delay:.2s;height:36%}.glow i:nth-child(3){left:60%;animation-delay:.35s}
+@keyframes fire{to{transform:scaleY(1.25) translateY(-6%)}}
+.steam{position:absolute;left:30%;right:30%;top:8%;height:40%;pointer-events:none;opacity:0;transition:opacity 1s}
+.stage.baked .steam{opacity:1}
+.steam i{position:absolute;bottom:0;width:22%;height:60%;border-radius:50%;background:radial-gradient(rgba(255,255,255,.45),rgba(255,255,255,0) 70%);filter:blur(6px);animation:rise 3.4s ease-out infinite}
+.steam i:nth-child(1){left:0}.steam i:nth-child(2){left:26%;animation-delay:.9s}.steam i:nth-child(3){left:52%;animation-delay:1.8s}.steam i:nth-child(4){left:76%;animation-delay:2.5s}
+@keyframes rise{0%{transform:translateY(30%) scale(.6);opacity:0}30%{opacity:.9}100%{transform:translateY(-80%) scale(1.6);opacity:0}}
+.btimer{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);font-family:"DM Serif Display",Georgia,serif;font-size:clamp(22px,4vw,34px);color:#fff;text-shadow:0 2px 16px #000,0 0 4px #000;white-space:nowrap;pointer-events:none}
+.slab{position:absolute;left:0;right:0;bottom:-34px;text-align:center;font-size:14px;color:#cbb9ae}
+.cnt{font-family:"DM Sans",system-ui,sans-serif;font-size:14px;font-weight:500;opacity:.6;margin-left:6px}
+.brow{display:flex;gap:10px;flex-wrap:wrap;margin-top:16px}
+.b-fire{background:linear-gradient(90deg,#c8261b,#ff7a2f);color:#fff;box-shadow:0 0 0 0 rgba(255,122,47,.6);animation:emb 2.4s infinite}
+@keyframes emb{70%{box-shadow:0 0 0 12px rgba(255,122,47,0)}}
+.named{display:flex;gap:10px;margin-top:16px}
+.named input{flex:1;background:#2b211d;border-color:#4a3a33;color:#fff}
+.saved{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}
+.sv{display:inline-flex;border:1px solid #4a3a33;border-radius:99px;overflow:hidden}
+.sv button{background:none;border:0;color:#fff;min-height:38px;padding:0 12px;cursor:pointer}
+.sv button+button{border-left:1px solid #4a3a33;padding:0 10px;opacity:.7}
+/* party planner */
+.party{background:var(--soft)}
+.pgrid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.3fr);gap:clamp(20px,4vw,48px);align-items:start}
+.pform{display:grid;gap:12px;background:var(--panel);border:1px solid var(--line);border-radius:18px;padding:22px}
+.pform label,.lbl{font-weight:700;display:flex;justify-content:space-between}
+.pform output{font-family:"DM Serif Display",Georgia,serif;font-size:22px;color:var(--red)}
+input[type=range]{-webkit-appearance:none;appearance:none;height:8px;padding:0;min-height:0;border:0;border-radius:9px;background:linear-gradient(90deg,#c8261b,#f2b23a);margin:8px 0 12px}
+input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;width:28px;height:28px;border-radius:50%;background:#fff url(media/logo.jpg) 31% 38%/112% auto;border:3px solid #fff;box-shadow:0 2px 8px rgba(0,0,0,.35);cursor:grab}
+input[type=range]::-moz-range-thumb{width:24px;height:24px;border-radius:50%;background:#fff url(media/logo.jpg) 31% 38%/112% auto;border:3px solid #fff;box-shadow:0 2px 8px rgba(0,0,0,.35)}
+.seg{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px}
+.seg button{min-height:44px;border-radius:10px;border:1px solid var(--line);background:var(--bg);color:var(--ink);cursor:pointer;font-size:14px}
+.seg button[aria-pressed=true]{background:var(--coal);color:#fff;border-color:var(--coal)}
+.prec{font-family:"DM Serif Display",Georgia,serif;font-size:clamp(28px,4vw,44px);line-height:1.1}
+.prec b{color:var(--red);font-weight:400}
+.pies{display:flex;flex-wrap:wrap;gap:10px;margin:18px 0;min-height:64px;align-items:center}
+.pies i{width:48px;height:48px;border-radius:50%;background:#222 center/cover;box-shadow:0 4px 10px rgba(0,0,0,.25);animation:pop .4s backwards}
+.pies i.big{width:62px;height:62px}
+.pnums{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;margin-bottom:18px}
+.pnums div{border-top:2px solid var(--line);padding-top:8px}
+.pnums strong{display:block;font-family:"DM Serif Display",Georgia,serif;font-size:28px;white-space:nowrap}
+.pnums span{font-size:13px;color:var(--mute)}
+/* order tracker */
+.track{border:1px solid var(--line);border-radius:14px;padding:14px;display:grid;gap:10px;background:var(--soft)}
+.track[hidden]{display:none}
+.trh{display:flex;justify-content:space-between;gap:10px;font-size:15px}
+.trbar{height:6px;border-radius:9px;background:var(--line);overflow:hidden}
+.trbar b{display:block;height:100%;width:0;background:linear-gradient(90deg,#c8261b,#ff7a2f,#f2b23a);background-size:200% 100%;animation:sh 1.5s linear infinite}
+@keyframes sh{to{background-position:-200% 0}}
+.trs{list-style:none;margin:0;padding:0;display:grid;gap:6px;font-size:14px}
+.trs li{display:flex;align-items:center;gap:10px;color:var(--mute)}
+.trs li::before{content:"";width:14px;height:14px;border-radius:50%;border:2px solid var(--line);flex:none}
+.trs li.done{color:var(--ink)}
+.trs li.done::before{background:var(--basil);border-color:var(--basil)}
+.trs li.now{color:var(--ink);font-weight:700}
+.trs li.now::before{border-color:#ff7a2f;background:#ff7a2f;animation:pulse2 1s infinite}
+@keyframes pulse2{50%{box-shadow:0 0 0 6px rgba(255,122,47,.25)}}
+@media(max-width:900px){.stage{position:relative;top:0;max-width:440px;margin-bottom:40px}.pgrid{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:600px){.pnums{grid-template-columns:repeat(2,minmax(0,1fr))}.seg button{font-size:13px}}
+.opts h3{margin:18px 0 10px;font-size:20px}
+.opts h3:first-of-type{margin-top:0}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chip{min-height:44px;padding:0 14px;border-radius:999px;border:2px solid #4a3a33;background:transparent;color:#fff;cursor:pointer;font-weight:500}
+.chip small{opacity:.7;margin-left:4px;white-space:nowrap}
+.chip[aria-pressed=true]{background:var(--gold);border-color:var(--gold);color:#2a1a08}
+.total{display:flex;align-items:center;gap:14px;flex-wrap:wrap;margin-top:22px;padding-top:18px;border-top:1px solid #4a3a33}
+.total strong{font-family:"DM Serif Display",Georgia,serif;font-size:40px;white-space:nowrap}
+.total span{opacity:.8;flex:1 1 160px;font-size:15px}
+/* deals */
+.deals{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:18px}
+.deal{border-radius:18px;padding:22px;color:#fff;display:flex;flex-direction:column;gap:8px;min-height:200px}
+.deal:nth-child(1){background:var(--red)}
+.deal:nth-child(2){background:var(--basil);color:#fff}
+.deal:nth-child(3){background:var(--coal)}
+.deal .big{font-family:"DM Serif Display",Georgia,serif;font-size:44px;line-height:1;white-space:nowrap}
+.deal p{opacity:.92}
+.deal .btn{margin-top:auto;align-self:flex-start}
+/* locations */
+.locs{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px}
+.loc{background:var(--panel);border:1px solid var(--line);border-radius:18px;padding:20px}
+.loc h3{color:var(--red)}
+:root[data-theme=dark] .loc h3{color:var(--gold)}
+.loc dl{display:grid;grid-template-columns:auto 1fr;gap:4px 12px;margin:12px 0 0;font-size:15px}
+.loc dt{color:var(--mute)}
+.loc dd{margin:0}
+.nw{white-space:nowrap}
+.check{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.2fr);gap:24px;align-items:center;margin-top:24px;background:var(--soft);border-radius:18px;padding:22px}
+.row{display:flex;gap:10px;flex-wrap:wrap}
+.row input{flex:1 1 160px}
+input,select,textarea{min-height:46px;border:1px solid var(--line);border-radius:10px;background:var(--bg);color:var(--ink);padding:10px 12px;font-size:16px;width:100%}
+textarea{min-height:96px;resize:vertical}
+.out{font-weight:500;min-height:1.5em;margin-top:8px}
+.ok{color:var(--basil)}
+.no{color:var(--red)}
+:root[data-theme=dark] .no{color:#ff8a7f}
+/* catering */
+.cater{background:var(--soft)}
+.cgrid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.2fr);gap:clamp(20px,4vw,48px)}
+.cgrid ul{padding-left:20px;margin:16px 0 0;color:var(--mute)}
+.cgrid li{margin-bottom:6px}
+form.f{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;background:var(--panel);border:1px solid var(--line);border-radius:18px;padding:20px}
+form.f label{display:grid;gap:6px;font-weight:500;font-size:15px}
+form.f .full{grid-column:1/-1}
+/* footer */
+footer{background:var(--coal);color:#e9dcd4}
+.fgrid{display:grid;grid-template-columns:minmax(0,1.4fr) repeat(3,minmax(0,1fr));gap:24px}
+footer h3{color:#fff;font-size:20px;margin-bottom:8px}
+footer ul{list-style:none;padding:0;margin:0;display:grid;gap:4px}
+footer a{text-decoration:none}
+footer a:hover{text-decoration:underline}
+.small{font-size:13px;color:var(--mute)}
+footer .small{color:#b5a59c;margin-top:24px;padding-top:16px;border-top:1px solid #3a2d27}
+/* cart drawer */
+.drawer{position:fixed;inset:0 0 0 auto;width:min(420px,100%);background:var(--panel);color:var(--ink);z-index:50;transform:translateX(100%);transition:transform .25s;display:flex;flex-direction:column;box-shadow:-10px 0 30px rgba(0,0,0,.25)}
+.drawer.open{transform:none}
+.scrim{position:fixed;inset:0;background:rgba(0,0,0,.45);z-index:40;display:none}
+.scrim.open{display:block}
+.dh{display:flex;justify-content:space-between;align-items:center;padding:16px 20px;border-bottom:1px solid var(--line)}
+.x{width:44px;height:44px;border-radius:99px;border:1px solid var(--line);background:transparent;color:var(--ink);cursor:pointer;font-size:20px}
+.items{flex:1;overflow:auto;padding:8px 20px}
+.it{display:grid;grid-template-columns:1fr auto;gap:4px 10px;padding:12px 0;border-bottom:1px solid var(--line)}
+.it small{color:var(--mute);grid-column:1}
+.qty{display:flex;align-items:center;gap:6px;grid-row:1/3;grid-column:2;align-self:center}
+.qty button{width:36px;height:36px;border-radius:99px;border:1px solid var(--line);background:var(--bg);color:var(--ink);cursor:pointer}
+.df{padding:16px 20px;border-top:1px solid var(--line);display:grid;gap:10px}
+.sum{display:grid;grid-template-columns:1fr auto;gap:2px 10px;font-size:15px}
+.sum .t{font-weight:700;font-size:18px}
+.mode{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.toast{position:fixed;left:50%;bottom:20px;transform:translate(-50%,120px);background:var(--coal);color:#fff;padding:12px 18px;border-radius:12px;z-index:60;transition:transform .25s;font-weight:500}
+.toast.on{transform:translate(-50%,0)}
+/* emblem logo */
+.emb{width:100%;height:100%;display:block;overflow:visible}
+.emb .ring{transform-origin:50px 50px;animation:spin 22s linear infinite}
+.emb .pzi{transform-origin:50px 50px;animation:spin 30s linear infinite reverse}
+.emb .shine{animation:shine 4s ease-in-out infinite}
+@keyframes shine{0%,60%{transform:translateX(-120px)}100%{transform:translateX(120px)}}
+.emb .fl{transform-origin:50px 30px;animation:fire .6s ease-in-out infinite alternate}
+.lg{width:60px;height:60px}
+.logo:hover .emb .ring{animation-duration:5s}
+.flogo{width:110px;height:110px;margin-bottom:14px}
+/* splash */
+.splash{position:fixed;inset:0;z-index:100;background:#140b07;display:grid;place-items:center;transition:opacity .6s,visibility .6s}
+.splash.out{opacity:0;visibility:hidden}
+.splash .sl{width:min(180px,40vw);height:min(180px,40vw);animation:splin 1s cubic-bezier(.2,1.2,.4,1) both}
+.splash p{font-family:"DM Serif Display",Georgia,serif;color:#f6eee8;font-size:28px;margin-top:16px;text-align:center;animation:fadeup .8s .3s both}
+@keyframes splin{from{transform:scale(.4) rotate(-90deg);opacity:0}}
+@keyframes fadeup{from{transform:translateY(16px);opacity:0}}
+/* progress + back to top */
+.prog{position:fixed;top:0;left:0;height:3px;width:0;z-index:30;background:linear-gradient(90deg,#c8261b,#ff7a2f,#f2b23a);box-shadow:0 0 10px rgba(255,122,47,.7)}
+.totop{position:fixed;right:18px;bottom:18px;z-index:35;width:52px;height:52px;border-radius:50%;border:0;background:var(--coal);color:#fff;cursor:pointer;opacity:0;transform:translateY(20px);transition:opacity .3s,transform .3s;box-shadow:0 8px 20px rgba(0,0,0,.35)}
+.totop.on{opacity:1;transform:none}
+.totop svg{position:absolute;inset:0;width:100%;height:100%;transform:rotate(-90deg)}
+.totop span{position:relative;font-size:20px}
+/* hero headline */
+.hero h1 .w{display:inline-block;animation:wordup .9s cubic-bezier(.2,.9,.3,1) both}
+@keyframes wordup{from{transform:translateY(60%) rotate(4deg);opacity:0;filter:blur(6px)}}
+.hero .lead,.hero .hcta,.hero .badge{animation:fadeup .9s .5s both}
+.hero .hcta{animation-delay:.7s}
+.hbg{filter:saturate(1.1)}
+/* section headings */
+.head h2{position:relative;padding-bottom:12px}
+.head h2::after{content:"";position:absolute;left:0;bottom:0;height:3px;width:64px;border-radius:3px;background:linear-gradient(90deg,#c8261b,#f2b23a);transform-origin:left;transition:transform .9s .2s}
+.head.rv h2::after{transform:scaleX(0)}
+/* reveal */
+.rv{opacity:0;transform:translateY(34px) scale(.98)}
+.rv.in{opacity:1;transform:none;transition:opacity .65s cubic-bezier(.2,.8,.3,1),transform .65s cubic-bezier(.2,.8,.3,1);transition-delay:var(--d,0s)}
+.rv.in h2::after{transform:scaleX(1)}
+/* farm */
+.farm{background:#1a100c;color:#f6eee8}
+.farm .head p{color:#cbb9ae}
+.ings{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px}
+.ing{position:relative;border-radius:22px;overflow:hidden;aspect-ratio:3/4;background:#000}
+.ing img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transition:transform 1.2s cubic-bezier(.2,.8,.3,1),filter .6s;filter:brightness(.85)}
+.ing:hover img{transform:scale(1.12) rotate(1.5deg);filter:brightness(1)}
+.ing::after{content:"";position:absolute;inset:0;background:linear-gradient(0deg,rgba(10,5,3,.92),rgba(10,5,3,0) 60%)}
+.ing div{position:absolute;left:18px;right:18px;bottom:18px;z-index:1;transform:translateY(32px);transition:transform .5s}
+.ing:hover div{transform:none}
+.ing b{display:block;font-family:"DM Serif Display",Georgia,serif;font-size:24px;font-weight:400}
+.ing span{display:block;font-size:15px;opacity:.85;margin-top:4px}
+/* marquee */
+.marq{background:#1a100c;overflow:hidden;padding:8px 0 44px}
+.mq{display:flex;gap:22px;width:max-content;animation:marq 60s linear infinite}
+.marq:hover .mq{animation-play-state:paused}
+.mq img{width:140px;height:140px;border-radius:50%;object-fit:cover;border:3px solid rgba(242,178,58,.6);box-shadow:0 10px 24px rgba(0,0,0,.45);transition:transform .5s}
+.mq img:hover{transform:scale(1.12) rotate(18deg)}
+@keyframes marq{to{transform:translateX(-50%)}}
+/* reel */
+.reel{background:#100906;color:#f6eee8}
+.reel .head p{color:#cbb9ae}
+.bento{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));grid-auto-rows:210px;gap:14px}
+.vc{position:relative;margin:0;border-radius:20px;overflow:hidden;background:#000;cursor:pointer;grid-column:span 1;grid-row:span 1;outline-offset:3px}
+.vc.tall{grid-row:span 2}
+.vc.wide{grid-column:span 2}
+.vc video{width:100%;height:100%;object-fit:cover;display:block;transition:transform .8s,filter .5s;filter:brightness(.75) saturate(1.1)}
+.vc:hover video,.vc.play video{transform:scale(1.06);filter:brightness(1) saturate(1.15)}
+.vc::before{content:"";position:absolute;right:14px;top:14px;width:42px;height:42px;border-radius:50%;background:rgba(255,255,255,.18) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M8 5v14l11-7z' fill='white'/%3E%3C/svg%3E") center/20px no-repeat;backdrop-filter:blur(6px);z-index:1;transition:transform .3s}
+.vc:hover::before{transform:scale(1.15)}
+.vc figcaption{position:absolute;left:16px;bottom:14px;right:16px;z-index:1;text-shadow:0 2px 10px rgba(0,0,0,.7)}
+.vc figcaption b{display:block;font-family:"DM Serif Display",Georgia,serif;font-size:22px;font-weight:400}
+.vc figcaption span{font-size:14px;opacity:.85}
+.lbx{position:fixed;inset:0;z-index:80;background:rgba(8,4,2,.92);display:grid;place-items:center;padding:20px;animation:fadeup .3s}
+.lbx[hidden]{display:none}
+.lbx video{max-width:min(1100px,100%);max-height:86vh;border-radius:16px;box-shadow:0 30px 80px rgba(0,0,0,.6)}
+.lbc{position:absolute;top:16px;right:16px;color:#fff;border-color:rgba(255,255,255,.3)}
+/* people */
+.people{position:relative;overflow:hidden;color:#fff;background:#120a06}
+.pbg{position:absolute;left:0;top:-15%;width:100%;height:130%;object-fit:cover;filter:brightness(.38) saturate(1.1)}
+.pin{position:relative;padding-top:clamp(60px,9vw,120px);padding-bottom:clamp(60px,9vw,120px)}
+.pgrid2{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:40px;align-items:center}
+.people h2{font-size:clamp(40px,6vw,72px)}
+.people p{font-size:18px;opacity:.9;margin-top:14px;max-width:32em}
+.frames{position:relative;height:420px}
+.fr{position:absolute;width:62%;aspect-ratio:4/5;object-fit:cover;border-radius:18px;border:6px solid #fff;box-shadow:0 24px 50px rgba(0,0,0,.5)}
+.f1{left:0;top:0;rotate:-5deg}
+.f2{right:0;bottom:-10px;rotate:6deg}
+/* tilt */
+.tilt{transition:transform .15s ease-out!important;will-change:transform}
+@media(max-width:900px){.ings{grid-template-columns:repeat(2,minmax(0,1fr))}.bento{grid-template-columns:repeat(2,minmax(0,1fr));grid-auto-rows:180px}.vc.wide{grid-column:span 2}.pgrid2{grid-template-columns:minmax(0,1fr)}.frames{height:340px;max-width:460px;margin-top:40px}}
+@media(max-width:600px){.lg{width:50px;height:50px}.ing div{transform:none}.mq img{width:100px;height:100px}.bento{grid-auto-rows:150px}.frames{height:280px}}
+@media(prefers-reduced-motion:reduce){.rv{opacity:1;transform:none}.splash{display:none}}
+
+@media(prefers-reduced-motion:reduce){*,*::before{transition:none!important;animation:none!important;scroll-behavior:auto!important}}
+@media(max-width:900px){.bgrid,.cgrid,.check,.vgrid,.rgrid{grid-template-columns:minmax(0,1fr)}.locs{grid-template-columns:minmax(0,1fr)}.fgrid,.feat{grid-template-columns:repeat(2,minmax(0,1fr))}.rsum{position:static}.hfoot{grid-template-columns:minmax(0,1fr)}.sgrid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:600px){.links{display:none}.hfoot{grid-template-columns:minmax(0,1fr);gap:20px}.hstats>div{padding-right:10px}.hstats>div+div{padding-left:10px}.hstats dt{font-size:13px}.sgrid{grid-template-columns:minmax(0,1fr)}.wm small{display:none}form.f,.fbrow,.rlist{grid-template-columns:minmax(0,1fr)}.fgrid{grid-template-columns:minmax(0,1fr)}.cartbtn{margin-left:auto}.hero::after{background:linear-gradient(0deg,rgba(20,10,6,.92) 30%,rgba(20,10,6,.35))}.feat{gap:10px}.fcard .fi h3{font-size:19px}}
+
+/* hours + address */
+.hours{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:18px;margin-bottom:22px}
+.hcard,.acard{background:var(--panel);border:1px solid var(--line);border-radius:20px;padding:24px}
+.hhead{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;margin-bottom:12px}
+.hstat{display:inline-flex;align-items:center;gap:8px;font-weight:700;font-size:14px;padding:6px 14px;border-radius:99px;background:rgba(76,217,100,.14);color:var(--basil)}
+.hstat.shut{background:rgba(200,38,27,.12);color:var(--red)}
+.hstat.shut .dot{background:#e0473a;animation:none}
+.htab{width:100%;border-collapse:collapse;font-size:15.5px}
+.htab td{padding:10px 6px;border-bottom:1px dashed var(--line)}
+.htab tr:last-child td{border-bottom:0}
+.htab td:nth-child(2),.htab td:nth-child(3){text-align:right;font-variant-numeric:tabular-nums}
+.htab .lbl{display:block;font-size:11px;letter-spacing:.08em;text-transform:uppercase;color:var(--mute)}
+.htab tr.today td{background:var(--soft);font-weight:700}
+.htab tr.today td:first-child{border-radius:10px 0 0 10px}.htab tr.today td:last-child{border-radius:0 10px 10px 0}
+.htab tr.today td:first-child::after{content:"Today";margin-left:8px;font-size:11px;padding:2px 8px;border-radius:99px;background:var(--gold);color:#221a17;vertical-align:2px}
+.acard{position:relative;overflow:hidden;display:flex;flex-direction:column;gap:12px}
+.acard .tag{align-self:flex-start;background:var(--gold);color:#221a17;font-weight:700}
+.acard address{font-style:normal;font-size:18px;line-height:1.5}
+.acard dl{display:grid;grid-template-columns:auto 1fr;gap:4px 12px;margin:0;font-size:15px}.acard dt{color:var(--mute)}.acard dd{margin:0}
+.apin{position:absolute;right:20px;top:18px;width:46px;height:46px}
+.apin svg{width:100%;height:100%;animation:pinb 2.4s ease-in-out infinite;transform-origin:50% 100%}
+.apin::after{content:"";position:absolute;left:50%;bottom:-4px;width:22px;height:6px;margin-left:-11px;border-radius:50%;background:rgba(0,0,0,.25);animation:pins 2.4s ease-in-out infinite}
+@keyframes pinb{0%,100%{transform:translateY(0)}50%{transform:translateY(-8px)}}
+@keyframes pins{0%,100%{transform:scale(1);opacity:.6}50%{transform:scale(.6);opacity:.3}}
+.cdown{font-size:14px;color:var(--mute)}
+@media (max-width:820px){.hours{grid-template-columns:minmax(0,1fr)}}
+@media (prefers-reduced-motion:reduce){.apin svg,.apin::after{animation:none}}
+</style>
+</head>
+<body>
+<div class="splash" id="splash" aria-hidden="true"><div><div class="sl" data-emblem></div><p>Crust &amp; Co.</p></div></div>
+<div class="prog" id="prog" aria-hidden="true"></div>
+<button class="totop" id="totop" aria-label="Back to top"><svg viewBox="0 0 52 52" aria-hidden="true"><circle cx="26" cy="26" r="24" fill="none" stroke="rgba(255,255,255,.15)" stroke-width="3"/><circle id="ttr" cx="26" cy="26" r="24" fill="none" stroke="#f2b23a" stroke-width="3" stroke-dasharray="150.8" stroke-dashoffset="150.8" stroke-linecap="round"/></svg><span>↑</span></button>
+<nav><div class="nav">
+  <a class="logo" href="#top"><span class="lg" data-emblem></span><span class="wm">Crust &amp; Co.<small>Wood-fired pizzeria · Surrey</small></span></a>
+  <div class="links"><a href="#menu">Menu</a><a href="#reel">Videos</a><a href="#build">Build your own</a><a href="#deals">Deals</a><a href="#party">Party planner</a><a href="#reviews">Reviews</a><a href="#locations">Locations</a><a href="#catering">Catering</a></div>
+  <button class="cartbtn" id="openCart" aria-label="Open cart">Cart<b id="count">0</b></button>
+</div></nav>
+
+<header class="hero" id="top">
+  <video class="hbg" src="media/v/hero.mp4" poster="media/hero.jpg" autoplay muted loop playsinline aria-hidden="true"></video>
+  <canvas class="emb" id="emb" aria-hidden="true"></canvas>
+  <div class="band hin"><div class="wrap">
+    <div class="htext">
+      <span class="badge" id="hbadge"><i class="dot"></i><span>Open now · delivering across Surrey</span></span>
+      <h1>Wood-fired pizza, made in Surrey</h1>
+      <p class="lead">Hand-stretched dough proofed for 48 hours, baked at 450°C in about 90 seconds. Pick up in Guildford, Newton or Fleetwood, or get it delivered to your door.</p>
+      <div class="hcta"><a class="btn b-gold" href="#menu">Order now</a><a class="btn b-line" href="#build">Build your own</a></div>
+    </div>
+    <div class="hfoot">
+      <dl class="hstats">
+        <div><dd><span data-count="48">48</span> hours</dd><dt>Dough rests before baking</dt></div>
+        <div><dd><span data-count="450">450</span>°C</dd><dt>Stone floor of the oven</dt></div>
+        <div><dd><span data-count="90">90</span> sec</dd><dt>From peel to plate</dt></div>
+      </dl>
+      <div class="live" aria-label="Pickup wait times right now">
+        <div class="lh"><i class="dot"></i>Kitchens right now</div>
+        <div id="waits"></div>
+      </div>
+    </div>
+  </div></div>
+</header>
+<section class="svc" aria-label="How we serve you"><div class="wrap sgrid">
+  <div class="si"><svg viewBox="0 0 48 48" aria-hidden="true"><circle cx="13" cy="35" r="6"/><circle cx="37" cy="35" r="6"/><path d="M13 35h14l6-14h-8M33 21l4 14M20 21h-8l-3 8"/><path d="M27 14h6"/></svg><div><strong>Delivery in 30–40 min</strong><span>Free on orders over $40</span></div></div>
+  <div class="si"><svg viewBox="0 0 48 48" aria-hidden="true"><path d="M10 16h28l-3 24H13z"/><path d="M18 16v-3a6 6 0 0 1 12 0v3"/></svg><div><strong>Pickup in about 15 min</strong><span>Order ahead, skip the line</span></div></div>
+  <div class="si"><svg viewBox="0 0 48 48" aria-hidden="true"><path d="M12 36C12 20 22 12 38 10c-2 16-10 26-26 26z"/><path d="M12 36l14-14"/></svg><div><strong>Halal and vegetarian</strong><span>Separate prep at every kitchen</span></div></div>
+  <div class="si"><svg viewBox="0 0 48 48" aria-hidden="true"><path d="M24 40V14M24 18c-4-1-6-4-6-8 4 1 6 4 6 8zM24 18c4-1 6-4 6-8-4 1-6 4-6 8zM24 26c-4-1-6-4-6-8 4 1 6 4 6 8zM24 26c4-1 6-4 6-8-4 1-6 4-6 8z"/><path d="M10 10l28 28"/></svg><div><strong>Gluten-free crust</strong><span>On any pizza for $4</span></div></div>
+</div></section>
+
+<section class="band" id="popular"><div class="wrap">
+  <div class="head"><h2>Most ordered this week</h2><p>Straight from our ovens. Tap a pizza to add a 14" to your order.</p></div>
+  <div class="feat" id="feat"></div>
+</div></section>
+
+<section class="band farm" id="farm"><div class="wrap">
+  <div class="head"><h2>From farm to fire</h2><p>Four ingredients do most of the work. We buy them carefully and handle them as little as possible.</p></div>
+  <div class="ings">
+    <article class="ing"><img src="media/p/tomato.jpg" alt="Ripe plum tomatoes"><div><b>Plum tomatoes</b><span>Crushed by hand every morning, seasoned with sea salt and nothing else.</span></div></article>
+    <article class="ing"><img src="media/p/basil.jpg" alt="Fresh basil leaves in a bowl"><div><b>Fresh basil</b><span>Torn, never chopped, and added the second the pizza leaves the oven.</span></div></article>
+    <article class="ing"><img src="media/p/grate.jpg" alt="Cheese being grated over a pizza"><div><b>Fraser Valley dairy</b><span>Fior di latte and aged grana from farms an hour up the valley.</span></div></article>
+    <article class="ing"><img src="media/p/flour.jpg" alt="Hands dusted with flour over a board"><div><b>Double-zero flour</b><span>Mixed with cold water and rested for 48 hours for a light, blistered crust.</span></div></article>
+  </div>
+</div></section>
+<div class="marq" aria-hidden="true"><div class="mq" id="mq"></div></div>
+
+
+<section class="band" id="menu"><div class="wrap">
+  <div class="head"><h2>The menu</h2><p>All pizzas come in 10" or 14". Gluten-free crust available for $4. Halal chicken at every location.</p></div>
+  <div class="tabs" id="tabs" role="group" aria-label="Menu categories"></div>
+  <div class="grid" id="grid"></div>
+</div></section>
+
+<section class="band builder" id="build"><div class="wrap">
+  <div class="head"><h2>Build it, then fire it</h2><p style="color:#cbb9ae">Pick a size, sauce and up to eight toppings and watch them land on the dough. Then slide it into our 450°C oven before you order.</p></div>
+  <div class="bgrid">
+    <div class="stage" id="stage">
+      <div class="peel" id="peel">
+        <svg class="board" viewBox="0 0 400 400" aria-hidden="true"><defs><linearGradient id="r-wd" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#c58d55"/><stop offset="1" stop-color="#7f4f27"/></linearGradient><filter id="r-grain" x="0" y="0" width="100%" height="100%"><feTurbulence type="fractalNoise" baseFrequency=".006 .22" numOctaves="3" seed="4" result="n"/><feColorMatrix in="n" type="matrix" values=".33 .33 .33 0 .45 .33 .33 .33 0 .45 .33 .33 .33 0 .45 0 0 0 0 1" result="g"/><feBlend in="SourceGraphic" in2="g" mode="multiply" result="m"/><feComposite in="m" in2="SourceAlpha" operator="in"/></filter></defs><circle cx="200" cy="200" r="197" fill="url(#r-wd)" filter="url(#r-grain)"/><circle cx="200" cy="200" r="190" fill="none" stroke="rgba(0,0,0,.25)" stroke-width="3"/><circle cx="200" cy="200" r="196" fill="none" stroke="rgba(255,230,190,.25)" stroke-width="1.5"/></svg>
+        <div class="pzs" id="pzs"><svg id="pz" viewBox="0 0 400 400" role="img" aria-label="Your pizza"></svg></div>
+      </div>
+      <div class="glow" aria-hidden="true"><i></i><i></i><i></i></div>
+      <div class="steam" aria-hidden="true"><i></i><i></i><i></i><i></i></div>
+      <div class="btimer" id="btimer" aria-live="polite"></div>
+      <p class="slab" id="slab"></p>
+    </div>
+    <div class="opts">
+      <h3>Size</h3><div class="chips" id="sizes"></div>
+      <h3>Sauce</h3><div class="chips" id="sauces"></div>
+      <h3>Toppings <small class="cnt" id="tcount"></small></h3><div class="chips" id="tops"></div>
+      <div class="brow"><button class="btn b-line" id="surprise">Surprise me</button><button class="btn b-line" id="breset">Clear toppings</button></div>
+      <div class="named"><input id="bname" maxlength="28" placeholder="Name your pizza, e.g. Friday Fire" aria-label="Name your pizza"><button class="btn b-line" id="bsave">Save</button></div>
+      <div class="saved" id="saved"></div>
+      <div class="total"><strong id="bprice">$0</strong><span id="bdesc"></span></div>
+      <div class="brow"><button class="btn b-fire" id="bake">Fire it up · 90 sec</button><button class="btn b-gold" id="badd">Add to cart</button></div>
+    </div>
+  </div>
+</div></section>
+
+
+<section class="band oven" id="story"><div class="wrap vgrid">
+  <div class="vbox">
+    <video id="vid" src="media/v/brick.mp4" poster="media/p/flour.jpg" autoplay muted loop playsinline aria-label="A pizzaiolo sliding a calzone into a brick oven on a wooden peel"></video>
+  </div>
+  <div>
+    <h2>Fired with BC alder and maple</h2>
+    <p style="margin-top:14px">Our ovens burn local hardwood all day. The floor sits at 450°C, so the crust puffs and chars in about 90 seconds while the middle stays soft. Every dough ball is mixed in the morning and rests for two days before it meets the fire.</p>
+    <div class="steps">
+      <div><strong>1</strong><span>Mix and rest the dough 48 hours</span></div>
+      <div><strong>2</strong><span>Stretch by hand, never rolled</span></div>
+      <div><strong>3</strong><span>Bake 90 seconds on the stone</span></div>
+    </div>
+  </div>
+</div></section>
+
+<section class="band reel" id="reel"><div class="wrap">
+  <div class="head"><h2>Watch the kitchen</h2><p>Tap any clip to watch it full screen.</p></div>
+  <div class="bento">
+    <figure class="vc tall" data-v="media/v/pull.mp4"><video muted loop playsinline preload="metadata" src="media/v/pull.mp4#t=0.5"></video><figcaption><b>The cheese pull</b><span>Fior di latte, straight from the oven</span></figcaption></figure>
+    <figure class="vc wide" data-v="media/v/pep.mp4"><video muted loop playsinline preload="metadata" src="media/v/pep.mp4#t=0.5"></video><figcaption><b>Built to order</b><span>Sauce, cheese and pepperoni, by hand</span></figcaption></figure>
+    <figure class="vc" data-v="media/v/sprinkle.mp4"><video muted loop playsinline preload="metadata" src="media/v/sprinkle.mp4#t=0.5"></video><figcaption><b>Finishing touch</b><span>Aged grana over the top</span></figcaption></figure>
+    <figure class="vc" data-v="media/v/olives.mp4"><video muted loop playsinline preload="metadata" src="media/v/olives.mp4#t=0.5"></video><figcaption><b>Topped to order</b><span>Every pizza made for you</span></figcaption></figure>
+    <figure class="vc wide" data-v="media/v/slice.mp4"><video muted loop playsinline preload="metadata" src="media/v/slice.mp4#t=0.5"></video><figcaption><b>Eight clean slices</b><span>Cut the moment it lands</span></figcaption></figure>
+  </div>
+</div></section>
+<div class="lbx" id="lbx" role="dialog" aria-label="Video player" hidden><video id="lbv" controls loop playsinline muted></video><button class="x lbc" id="lbc" aria-label="Close video">×</button></div>
+
+
+<section class="band" id="gallery"><div class="wrap">
+  <div class="head"><h2>From our kitchens</h2><div class="row"><button class="x gbtn" id="gprev" aria-label="Previous photo">‹</button><button class="x gbtn" id="gnext" aria-label="Next photo">›</button></div></div>
+  <div class="gal" id="gal" tabindex="0" aria-label="Photo gallery"><figure><img src="media/trio.jpg" alt="Three pizzas by the fire" decoding="async"><figcaption>Three pizzas by the fire</figcaption></figure><figure><img src="media/topview.jpg" alt="Calzone, veggie and four cheese" decoding="async"><figcaption>Calzone, veggie and four cheese</figcaption></figure><figure><img src="media/slices.jpg" alt="A slice of everything" decoding="async"><figcaption>A slice of everything</figcaption></figure><figure><img src="media/tray.jpg" alt="Family tray night" decoding="async"><figcaption>Family tray night</figcaption></figure><figure><img src="media/box.jpg" alt="Ready for delivery" decoding="async"><figcaption>Ready for delivery</figcaption></figure><figure><img src="media/hero.jpg" alt="The oven at full heat" decoding="async"><figcaption>The oven at full heat</figcaption></figure></div>
+</div></section>
+
+<section class="band" id="deals"><div class="wrap">
+  <div class="head"><h2>This week's deals</h2><p>Deals apply automatically at checkout. Not combinable with other offers.</p></div>
+  <div class="deals">
+    <div class="deal"><span>Tuesday two-for</span><span class="big">2 × 14" $36</span><p>Any two classic 14" pizzas, pickup or delivery, every Tuesday.</p><button class="btn b-gold" data-deal="0">Add deal</button></div>
+    <div class="deal"><span>Family night</span><span class="big">$49</span><p>Two 14" signature pizzas, garlic knots and a 2 L drink. Feeds four to five.</p><button class="btn b-gold" data-deal="1">Add deal</button></div>
+    <div class="deal"><span>Lunch slice</span><span class="big">$9.50</span><p>Two slices and a pop, weekdays 11 am to 2 pm, Guildford and Newton.</p><button class="btn b-gold" data-deal="2">Add deal</button></div>
+  </div>
+</div></section>
+
+<section class="band party" id="party"><div class="wrap">
+  <div class="head"><h2>Feeding a crowd?</h2><p>Tell us who's coming and we'll work out exactly how many pizzas to order, so nobody goes hungry and nothing goes to waste.</p></div>
+  <div class="pgrid">
+    <div class="pform">
+      <label for="pg">Guests <output id="pgo">20</output></label>
+      <input type="range" id="pg" min="2" max="80" value="20">
+      <span class="lbl">Appetite</span>
+      <div class="seg" id="papp" role="group" aria-label="Appetite"><button data-a="2">Light · 2 slices</button><button data-a="3" aria-pressed="true">Regular · 3</button><button data-a="4">Hungry · 4</button></div>
+      <label for="pv">Vegetarian guests <output id="pvo">30%</output></label>
+      <input type="range" id="pv" min="0" max="100" step="5" value="30">
+    </div>
+    <div class="pout">
+      <p class="prec" id="prec"></p>
+      <div class="pies" id="pies" aria-hidden="true"></div>
+      <div class="pnums" id="pnums"></div>
+      <button class="btn b-red" id="padd">Add party order to cart</button>
+    </div>
+  </div>
+</div></section>
+
+
+<section class="people" id="people">
+  <img class="pbg px" src="media/p/friends.jpg" alt="Friends sharing pizza from open boxes" data-px=".18">
+  <div class="band pin"><div class="wrap pgrid2">
+    <div>
+      <h2>Pizza is better shared</h2>
+      <p>Birthdays in Fleetwood, late shifts in Newton, Friday nights in Guildford. We make the pizza; you bring the people.</p>
+      <div class="hcta"><a class="btn b-gold" href="#party">Plan a party</a><a class="btn b-line" href="#catering">Book catering</a></div>
+    </div>
+    <div class="frames">
+      <img class="fr f1 px" src="media/p/oil.jpg" alt="Chef finishing a pizza with olive oil" data-px="-.08">
+      <img class="fr f2 px" src="media/p/peel.jpg" alt="Chef holding a pizza on a peel" data-px=".1">
+    </div>
+  </div></div>
+</section>
+
+
+<section class="band rev" id="reviews"><div class="wrap">
+  <div class="head"><h2>What guests say</h2><p class="note">Sample reviews written for this demo. Replace them with your real Google reviews before launch.</p></div>
+  <div class="rgrid">
+    <div class="rsum">
+      <strong id="ravg">4.8</strong>
+      <div class="stars" id="rstars" aria-hidden="true"></div>
+      <span id="rcount"></span>
+      <div id="rbars" class="rbars"></div>
+    </div>
+    <div class="rlist" id="rlist"></div>
+  </div>
+  <form class="fb" id="fb" novalidate>
+    <h3>Leave your feedback</h3>
+    <div class="pick" id="pick" role="radiogroup" aria-label="Your rating"></div>
+    <div class="fbrow">
+      <label>Name<input id="fbname" autocomplete="given-name" placeholder="First name"></label>
+      <label>Location visited<select id="fbloc"><option>Guildford</option><option>Newton</option><option>Fleetwood</option><option>Delivery</option></select></label>
+    </div>
+    <label>Your review<textarea id="fbtext" placeholder="What did you order? How was it?"></textarea></label>
+    <div class="row" style="align-items:center"><button class="btn b-red" type="submit">Post review</button><span class="out" id="fbout" aria-live="polite"></span></div>
+  </form>
+</div></section>
+
+<section class="band" id="locations"><div class="wrap">
+  <div class="head"><h2>Find us in Surrey</h2><p>Opening times, our temporary address and three kitchens across the city.</p></div>
+  <div class="hours">
+    <div class="hcard">
+      <div class="hhead"><h3>Opening hours</h3><span class="hstat" id="hstat"><i class="dot"></i><span></span></span></div>
+      <table class="htab" id="htab" aria-label="Opening and closing times"></table>
+      <p class="cdown" id="cdown" style="margin-top:12px"></p>
+      <p class="small" style="margin-top:6px">Surrey time (Pacific). Last orders 30 minutes before closing. Delivery runs during opening hours.</p>
+    </div>
+    <div class="acard">
+      <span class="apin" aria-hidden="true"><svg viewBox="0 0 24 32"><path d="M12 0C5.4 0 0 5.2 0 11.7 0 20.4 12 32 12 32s12-11.6 12-20.3C24 5.2 18.6 0 12 0z" fill="#c8261b"/><circle cx="12" cy="11.5" r="4.6" fill="#fff"/></svg></span>
+      <span class="tag">Temporary address</span>
+      <h3>Crust &amp; Co. Pizzeria</h3>
+      <address>Unit 108, 10355 152 Street<br>Surrey, BC V3R 7B1<br>Canada</address>
+      <dl><dt>Phone</dt><dd class="nw">604-555-0142</dd><dt>Email</dt><dd>hello@crustandco.example</dd><dt>Parking</dt><dd>Free, behind the building</dd></dl>
+      <p class="small">We're serving from this temporary kitchen while our main restaurant is fitted out. Pick-up and dine-in are both open here.</p>
+    </div>
+  </div>
+  <div class="locs" id="locs"></div>
+  <div class="check">
+    <div><h3>Do we deliver to you?</h3><p class="small" style="margin-top:6px">Enter the first three characters of your postal code, for example V3W.</p></div>
+    <div><div class="row"><input id="pc" maxlength="7" placeholder="V3W 1A1" aria-label="Postal code" autocomplete="postal-code"><button class="btn b-red" id="pcgo">Check</button></div><p class="out" id="pcout" aria-live="polite"></p></div>
+  </div>
+</div></section>
+
+<section class="band cater" id="catering"><div class="wrap cgrid">
+  <div>
+    <h2>Catering for offices, weddings and Diwali parties</h2>
+    <p style="margin-top:14px;color:var(--mute)">From 10 to 300 guests. We bring the pizzas hot, or bring a mobile oven to your event anywhere in Surrey, Delta, Langley and White Rock.</p>
+    <ul><li>Party packs from $18 per guest</li><li>Vegetarian, Jain and halal menus on request</li><li>48 hours' notice for up to 50 guests</li><li>Mobile oven bookings from 100 guests</li></ul>
+  </div>
+  <form class="f" id="cform" novalidate>
+    <label>Name<input id="cname" required autocomplete="name"></label>
+    <label>Phone<input id="cphone" type="tel" required autocomplete="tel"></label>
+    <label>Event date<input id="cdate" type="date" required></label>
+    <label>Guests<input id="cguests" type="number" min="10" max="300" value="40" required></label>
+    <label class="full">Location<select id="cloc"><option>Guildford kitchen</option><option>Newton kitchen</option><option>Fleetwood kitchen</option><option>Mobile oven at my venue</option></select></label>
+    <label class="full">Notes<textarea id="cnotes" placeholder="Dietary needs, timing, venue details"></textarea></label>
+    <div class="full row" style="align-items:center"><button class="btn b-red" type="submit">Request a quote</button><span class="out" id="cout" aria-live="polite"></span></div>
+  </form>
+</div></section>
+
+<footer class="band"><div class="wrap">
+  <div class="fgrid">
+    <div><span class="flogo" data-emblem style="display:block"></span><h3>Crust &amp; Co. Pizzeria</h3><p>Wood-fired pizza from Surrey, British Columbia. Dough made fresh every morning, mozzarella from the Fraser Valley.</p></div>
+    <div><h3>Order</h3><ul><li><a href="#menu">Menu</a></li><li><a href="#build">Build your own</a></li><li><a href="#deals">Deals</a></li><li><a href="#catering">Catering</a></li></ul></div>
+    <div><h3>Visit</h3><ul><li><a href="#locations">Guildford</a></li><li><a href="#locations">Newton</a></li><li><a href="#locations">Fleetwood</a></li></ul></div>
+    <div><h3>Contact</h3><ul><li class="nw">604-555-0142</li><li>hello@crustandco.example</li><li>Unit 108, 10355 152 St, Surrey, BC (temporary)</li><li>Mon–Thu 11 am – 10 pm</li><li>Fri–Sat 11 am – midnight</li><li>Sun 12 pm – 9 pm</li></ul></div>
+  </div>
+  <p class="small">Sample website for a demo: the business, addresses, phone numbers, prices and reviews are made up, and orders are not sent anywhere. Photos and video from Pexels, free to use.</p>
+</div></footer>
+
+<div class="scrim" id="scrim"></div>
+<aside class="drawer" id="drawer" aria-label="Your order">
+  <div class="dh"><h3>Your order</h3><button class="x" id="closeCart" aria-label="Close cart">×</button></div>
+  <div class="items" id="items"></div>
+  <div class="df">
+    <div class="mode" role="group" aria-label="Order type"><button class="tab" data-mode="pickup">Pickup</button><button class="tab" data-mode="delivery">Delivery</button></div>
+    <div class="sum" id="sum"></div>
+    <button class="btn b-red" id="checkout">Place order</button>
+    <div class="track" id="track" hidden>
+      <div class="trh"><strong id="trno"></strong><span id="treta"></span></div>
+      <div class="trbar"><b id="trbar"></b></div>
+      <ol class="trs" id="trs"><li>Order received</li><li>Dough stretched</li><li>In the 450°C oven</li><li id="trlast">Ready for pickup</li></ol>
+      <p class="small">Demo tracker: steps run in seconds instead of minutes.</p>
+    </div>
+    <p class="out" id="cko" aria-live="polite"></p>
+  </div>
+</aside>
+<div class="toast" id="toast" role="status"></div>
+
+<script>
+{
+const $=s=>document.querySelector(s);
+const money=n=>'$'+n.toFixed(2).replace(/\.00$/,'');
+/* ---------- pizza drawing ---------- */
+const TOP={
+  pep:{n:'Pepperoni',p:2.5,c:18},mush:{n:'Mushrooms',p:2,c:14},pepr:{n:'Green peppers',p:2,c:12},onion:{n:'Red onion',p:1.5,c:12},
+  olive:{n:'Black olives',p:2,c:16},jal:{n:'Jalapeños',p:1.5,c:12},pine:{n:'Pineapple',p:2,c:14},chick:{n:'Halal chicken',p:3.5,c:14},
+  paneer:{n:'Paneer',p:3,c:14},basil:{n:'Fresh basil',p:1,c:8},sausage:{n:'Italian sausage',p:3,c:16},corn:{n:'Sweet corn',p:1.5,c:22}
+};
+function piece(k,x,y,r){
+  const a=Math.floor(r*360);
+  switch(k){
+    case'pep':return`<g transform="translate(${x} ${y})"><circle r="15" fill="#b3261e"/><circle r="15" fill="none" stroke="#8a1a14" stroke-width="2"/><circle cx="-5" cy="-4" r="2.2" fill="#e05a3f"/><circle cx="5" cy="3" r="1.8" fill="#e05a3f"/><circle cx="-2" cy="7" r="1.5" fill="#e05a3f"/></g>`;
+    case'mush':return`<g transform="translate(${x} ${y}) rotate(${a})"><path d="M-11 2a11 9 0 0 1 22 0z" fill="#d9c3a3" stroke="#a88a66" stroke-width="1.5"/><rect x="-3.5" y="1" width="7" height="9" rx="2" fill="#ead9bf" stroke="#a88a66" stroke-width="1.5"/></g>`;
+    case'pepr':return`<path transform="translate(${x} ${y}) rotate(${a})" d="M-12 0a12 12 0 0 1 24 0" fill="none" stroke="#3f8f2f" stroke-width="5" stroke-linecap="round"/>`;
+    case'onion':return`<path transform="translate(${x} ${y}) rotate(${a})" d="M-10 2a10 10 0 0 1 20 0" fill="none" stroke="#9b3b7a" stroke-width="3.5" stroke-linecap="round"/>`;
+    case'olive':return`<circle cx="${x}" cy="${y}" r="6" fill="none" stroke="#1d1a1a" stroke-width="4.5"/>`;
+    case'jal':return`<g transform="translate(${x} ${y})"><circle r="8" fill="#6fae3b"/><circle r="4" fill="#d7e8a7"/><circle r="1.5" fill="#f3f0d0"/></g>`;
+    case'pine':return`<path transform="translate(${x} ${y}) rotate(${a})" d="M-8 -5h16l-3 10h-10z" fill="#f4c542" stroke="#d29c1e" stroke-width="1.5"/>`;
+    case'chick':return`<path transform="translate(${x} ${y}) rotate(${a})" d="M-10 -5q4 -6 12 -3q8 3 5 9q-6 6 -14 2q-6 -3 -3 -8z" fill="#c4772d" stroke="#8f4f17" stroke-width="1.5"/>`;
+    case'paneer':return`<rect transform="translate(${x} ${y}) rotate(${a})" x="-7" y="-7" width="14" height="14" rx="2.5" fill="#fbf6e9" stroke="#d6b98c" stroke-width="1.5"/>`;
+    case'basil':return`<path transform="translate(${x} ${y}) rotate(${a})" d="M0 -14q11 7 0 22q-11 -15 0 -22z" fill="#2e7a34"/><path transform="translate(${x} ${y}) rotate(${a})" d="M0 -12v18" stroke="#5aa45d" stroke-width="1.2"/>`;
+    case'sausage':return`<circle cx="${x}" cy="${y}" r="7" fill="#7d4a32" stroke="#5a3121" stroke-width="2"/>`;
+    case'corn':return`<ellipse cx="${x}" cy="${y}" rx="4" ry="3.2" fill="#f6cf3a" stroke="#cf9f12" stroke-width="1"/>`;
+  }
+  return'';
+}
+function pizza(cx,cy,R,tops,sauce,seed,popKey){
+  let s=seed||7;const rnd=()=>(s=s*16807%2147483647)/2147483647;
+  const sc={tomato:'#c9301e',white:'#efe3c8',bbq:'#7a2f17',pesto:'#4f8a2f',butter:'#d9692a'}[sauce||'tomato'];
+  let o=`<circle cx="${cx}" cy="${cy+R*.06}" r="${R}" fill="rgba(0,0,0,.25)"/>`;
+  o+=`<circle cx="${cx}" cy="${cy}" r="${R}" fill="#d99a4a"/><circle cx="${cx}" cy="${cy}" r="${R}" fill="url(#crust)"/>`;
+  for(let i=0;i<14;i++){const t=rnd()*6.28;o+=`<ellipse cx="${cx+Math.cos(t)*R*.93}" cy="${cy+Math.sin(t)*R*.93}" rx="${R*.05}" ry="${R*.035}" fill="#6b3a17" opacity=".55" transform="rotate(${t*57} ${cx+Math.cos(t)*R*.93} ${cy+Math.sin(t)*R*.93})"/>`}
+  o+=`<circle cx="${cx}" cy="${cy}" r="${R*.84}" fill="${sc}"/>`;
+  for(let i=0;i<11;i++){const t=rnd()*6.28,d=Math.sqrt(rnd())*R*.6;o+=`<circle cx="${cx+Math.cos(t)*d}" cy="${cy+Math.sin(t)*d}" r="${R*(.16+rnd()*.1)}" fill="#fbf1d6" opacity=".93"/>`}
+  const scale=R/170;
+  tops.forEach((k,ti)=>{const c=TOP[k].c;for(let i=0;i<c;i++){const t=rnd()*6.28,d=Math.sqrt(rnd())*R*.74;const g=`<g transform="translate(${cx+Math.cos(t)*d} ${cy+Math.sin(t)*d}) scale(${scale})">${piece(k,0,0,rnd())}</g>`;o+=k===popKey?`<g class="pop" style="animation-delay:${i*30}ms">${g}</g>`:g}});
+  return o;
+}
+const DEFS=`<defs><radialGradient id="crust" cx=".4" cy=".35" r=".7"><stop offset=".75" stop-color="#f2c072" stop-opacity="0"/><stop offset=".92" stop-color="#f6cf86" stop-opacity=".7"/><stop offset="1" stop-color="#b8742f"/></radialGradient><linearGradient id="wood" x1="0" x2="0" y1="0" y2="1"><stop offset="0" stop-color="#c98f52"/><stop offset="1" stop-color="#9c6532"/></linearGradient><linearGradient id="brick" x1="0" x2="0" y1="0" y2="1"><stop offset="0" stop-color="#3a2a24"/><stop offset="1" stop-color="#221a17"/></linearGradient><radialGradient id="glow" cx=".5" cy=".85" r=".7"><stop offset="0" stop-color="#ffb43a"/><stop offset=".5" stop-color="#e2541c"/><stop offset="1" stop-color="#3a120a"/></radialGradient></defs>`;
+/* ---------- hero scene (removed: hero is now a photo) ---------- */
+if(0){
+  let o=DEFS;
+  o+=`<rect x="0" y="330" width="1200" height="90" fill="#221a17"/>`;
+  o+=`<path d="M560 330V170a200 170 0 0 1 400 0v160z" fill="url(#brick)"/>`;
+  for(let r=0;r<6;r++)for(let c=0;c<9;c++){const x=560+c*46+(r%2?23:0),y=180+r*26;if(x<950)o+=`<rect x="${x}" y="${y}" width="42" height="22" rx="3" fill="#4a362e" opacity=".35"/>`}
+  o+=`<path d="M560 170a200 170 0 0 1 400 0" fill="none" stroke="#5a443a" stroke-width="10"/>`;
+  o+=`<path d="M650 330V250a110 95 0 0 1 220 0v80z" fill="url(#glow)"/>`;
+  o+=`<g class="flame"><path d="M690 330q-10 -50 25 -80q-5 35 20 45q5 -40 35 -60q-10 45 25 65q10 -25 30 -30q-5 30 15 60z" fill="#ffcf4a" opacity=".9"/><path d="M720 330q0 -30 20 -45q0 25 20 30q5 -25 22 -35q-3 30 15 50z" fill="#fff1b0"/></g>`;
+  o+=`<path d="M640 330h240v14h-240z" fill="#5a443a"/>`;
+  o+=`<rect x="900" y="60" width="44" height="120" fill="#2d211c"/><rect x="894" y="52" width="56" height="14" rx="3" fill="#4a362e"/>`;
+  o+=`<rect x="120" y="318" width="520" height="22" rx="11" fill="url(#wood)"/><rect x="40" y="322" width="120" height="14" rx="7" fill="#9c6532"/>`;
+  o+=`<ellipse cx="380" cy="330" rx="230" ry="16" fill="rgba(0,0,0,.25)"/>`;
+  o+=`<g transform="translate(380 225) scale(1 .52)">${pizza(0,0,190,['pep','mush','basil','olive'],'tomato',11)}</g>`;
+  o+=`<g opacity=".9"><path d="M1040 330v-60h90v60" fill="#5a443a"/><g fill="#9c6532">${[0,1,2,3].map(i=>`<rect x="${1036+i*6}" y="${300-i*22}" width="100" height="18" rx="9"/>`).join('')}</g></g>`;
+  $('#scene').innerHTML=o;
+}
+/* ---------- menu ---------- */
+const MENU=[
+ {c:'Classics',n:'Margherita',img:'media/margherita.jpg',d:'San Marzano tomato, fior di latte, basil, olive oil.',p:[14,21],t:['tomato',['basil']],tags:['v']},
+ {c:'Classics',n:'Pepperoni',img:'media/m/pepperoni.jpg',d:'Double pepperoni, mozzarella, tomato, oregano.',p:[16,24],t:['tomato',['pep']]},
+ {c:'Classics',n:'Hawaiian',img:'media/m/hawaiian.jpg',d:'Smoked ham, pineapple, mozzarella, tomato.',p:[16,24],t:['tomato',['pine','sausage']]},
+ {c:'Classics',n:'Veggie Garden',img:'media/veggie.jpg',d:'Peppers, mushrooms, red onion, olives, tomato.',p:[16,24],t:['tomato',['pepr','mush','onion','olive']],tags:['v']},
+ {c:'Signature',n:'Butter Chicken',img:'media/m/butter.jpg',d:'Makhani sauce, halal tandoori chicken, red onion, cilantro.',p:[18,27],t:['butter',['chick','onion']],tags:['h','Local favourite']},
+ {c:'Signature',n:'Paneer Tikka',img:'media/m/paneer.jpg',d:'Tikka-spiced paneer, green peppers, onion, mint drizzle.',p:[18,27],t:['butter',['paneer','pepr','onion']],tags:['v']},
+ {c:'Signature',n:'Fraser Fire',img:'media/m/fire.jpg',d:'Spicy sausage, jalapeños, hot honey, tomato.',p:[18,27],t:['tomato',['sausage','jal']],tags:['Spicy']},
+ {c:'Signature',n:'Funghi Bianca',d:'Garlic cream, roasted mushrooms, mozzarella, thyme.',img:'media/box.jpg',p:[17,26],t:['pesto',['mush','corn']],tags:['v']},
+ {c:'Signature',n:'BBQ Chicken',img:'media/m/bbq.jpg',d:'Smoky BBQ sauce, halal chicken, red onion, corn.',p:[18,27],t:['bbq',['chick','onion','corn']],tags:['h']},
+ {c:'Sides',n:'Garlic knots',img:'media/m/knots.jpg',d:'Six knots, garlic butter, parmesan, marinara for dipping.',p:[8],tags:['v']},
+ {c:'Sides',n:'Caesar salad',img:'media/m/caesar.jpg',d:'Romaine, house dressing, croutons, grana padano.',p:[11]},
+ {c:'Sides',n:'Chicken wings',img:'media/m/wings.jpg',d:'Ten wings, hot, honey garlic or salt and pepper.',p:[15],tags:['h']},
+ {c:'Drinks',n:'Mango lassi',img:'media/m/lassi.jpg',d:'Made in house with Alphonso mango.',p:[6],tags:['v']},
+ {c:'Drinks',n:'Italian soda',img:'media/m/soda.jpg',d:'Blood orange, lemon or cherry.',p:[4]},
+ {c:'Drinks',n:'2 L pop',img:'media/m/pop.jpg',d:'Cola, diet cola, ginger ale or lemon-lime.',p:[5]}
+];
+const CATS=['All','Classics','Signature','Sides','Drinks'];
+let cat='All';
+const sideArt=n=>{const col={'Garlic knots':'#e5b465','Caesar salad':'#7fb85a','Chicken wings':'#b8541f','Mango lassi':'#f4b234','Italian soda':'#d8452b','2 L pop':'#3a2a24'}[n]||'#d99a4a';
+ return`<svg viewBox="0 0 200 120"><ellipse cx="100" cy="100" rx="80" ry="12" fill="rgba(0,0,0,.12)"/>${/lassi|soda|pop/i.test(n)?`<path d="M75 20h50l-6 80h-38z" fill="${col}"/><path d="M75 20h50l-1 12h-48z" fill="#fff" opacity=".5"/><rect x="104" y="4" width="5" height="30" fill="#c8261b"/>`:`<ellipse cx="100" cy="80" rx="80" ry="22" fill="#fff" stroke="#e6d6c8"/>${[0,1,2,3,4,5].map(i=>`<ellipse cx="${55+i*18}" cy="${72+(i%2)*10}" rx="16" ry="11" fill="${col}" stroke="rgba(0,0,0,.15)"/>`).join('')}`}</svg>`};
+function card(m,i){
+  const art=m.img?`<img src="${m.img}" alt="${m.n}">`:m.t?`<svg viewBox="-110 -110 220 220">${DEFS}${pizza(0,0,100,m.t[1],m.t[0],i*31+5)}</svg>`:sideArt(m.n);
+  const tags=(m.tags||[]).map(t=>t==='v'?'<span class="tag v">Vegetarian</span>':t==='h'?'<span class="tag h">Halal</span>':`<span class="tag">${t}</span>`).join('');
+  const sel=m.p.length>1?`<select aria-label="Size for ${m.n}" id="sz${i}"><option value="0">10"</option><option value="1" selected>14"</option></select>`:'';
+  return`<article class="card"><div class="art">${art}</div><div><h3>${m.n}</h3><p>${m.d}</p><div class="tags">${tags}</div></div><div class="buy"><span class="price" id="pr${i}">${money(m.p[m.p.length-1])}</span>${sel}<button class="btn b-red" data-add="${i}">Add</button></div></article>`;
+}
+function renderMenu(){
+  $('#tabs').innerHTML=CATS.map(c=>`<button class="tab" aria-pressed="${c===cat}" data-cat="${c}">${c}</button>`).join('');
+  $('#grid').innerHTML=MENU.map((m,i)=>(cat==='All'||m.c===cat)?card(m,i):'').join('');
+}
+renderMenu();
+$('#tabs').addEventListener('click',e=>{const b=e.target.closest('[data-cat]');if(b){cat=b.dataset.cat;renderMenu()}});
+$('#grid').addEventListener('change',e=>{if(e.target.id.startsWith('sz')){const i=+e.target.id.slice(2);$('#pr'+i).textContent=money(MENU[i].p[+e.target.value])}});
+$('#grid').addEventListener('click',e=>{const b=e.target.closest('[data-add]');if(!b)return;const i=+b.dataset.add,m=MENU[i],s=$('#sz'+i);const si=s?+s.value:0;add({n:m.n,o:s?(si?'14"':'10"'):'',p:m.p[si]})});
+/* ---------- builder (photo base + textured toppings) ---------- */
+const SIZES=[{k:'10"',p:12,sl:6,sc:.8},{k:'14"',p:17,sl:8,sc:1},{k:'18"',p:23,sl:12,sc:1.12}];
+const SAUCES=[{k:'tomato',n:'San Marzano tomato',c:'#c8331c',o:.85},{k:'white',n:'Garlic cream',c:'#fff',o:0},{k:'pesto',n:'Basil pesto',c:'#5f8f2e',o:.85},{k:'bbq',n:'Smoky BBQ',c:'#6e2a10',o:.85},{k:'butter',n:'Butter chicken',c:'#d8691f',o:.85}];
+const KCAL={base:[1100,2000,3300],pep:280,mush:30,pepr:20,onion:25,olive:120,jal:15,pine:80,chick:220,paneer:320,basil:2,sausage:380,corn:90};
+const CNT={pep:20,mush:16,pepr:14,onion:14,olive:18,jal:14,pine:16,chick:16,paneer:16,basil:9,sausage:22,corn:40};
+const B0={size:1,sauce:'tomato',tops:['pep','mush','basil']};
+let B=JSON.parse(JSON.stringify(B0)),baked=false,baking=false;
+const hash=s=>[...s].reduce((a,c)=>(a*31+c.charCodeAt(0))%2147483647,7);
+const blob=(rnd,r,n=9,j=.5)=>{const p=[];for(let i=0;i<n;i++){const a=i/n*6.283,rr=r*(1-j*.56+rnd()*j);p.push([Math.cos(a)*rr,Math.sin(a)*rr])}
+  let d=`M${((p[0][0]+p[n-1][0])/2).toFixed(1)} ${((p[0][1]+p[n-1][1])/2).toFixed(1)}`;for(let i=0;i<n;i++){const a=p[i],b=p[(i+1)%n];d+=`Q${a[0].toFixed(1)} ${a[1].toFixed(1)} ${((a[0]+b[0])/2).toFixed(1)} ${((a[1]+b[1])/2).toFixed(1)}`}return d+'Z'};
+function realPiece(k,rnd){
+  const sp=(n,r,c,o)=>Array.from({length:n},()=>{const a=rnd()*6.28,d=rnd()*r;return`<circle cx="${(Math.cos(a)*d).toFixed(1)}" cy="${(Math.sin(a)*d).toFixed(1)}" r="${(.6+rnd()*.9).toFixed(1)}" fill="${c}" opacity="${o}"/>`}).join('');
+  switch(k){
+  case'pep':return`<path d="${blob(rnd,15.5,14,.09)}" fill="url(#r-pep)"/>${sp(9,12,'#e9a27c',.55)}${sp(4,11,'#3a0c05',.45)}<ellipse cx="-3" cy="-4" rx="7" ry="3" fill="#ffcf9e" opacity=".12" transform="rotate(-25)"/>`;
+  case'mush':return`<path d="M-13 2C-13-11 13-11 13 2C13 5 9 5 5 4L4.6 12C4 14.5-4 14.5-4.6 12L-5 4C-9 5-13 5-13 2Z" fill="url(#r-mush)" stroke="#5b3a20" stroke-width="1.2"/><path d="M-10 1C-5-1.5 5-1.5 10 1" fill="none" stroke="#a7865f" stroke-width=".9"/>`;
+  case'pepr':return`<path d="M-13 4A14 14 0 0 1 13 4" fill="none" stroke="#173f14" stroke-width="5" stroke-linecap="round"/><path d="M-13 4A14 14 0 0 1 13 4" fill="none" stroke="#2e7424" stroke-width="3.2" stroke-linecap="round"/><path d="M-10 1.5A12 12 0 0 1 9 0" fill="none" stroke="#8fc56a" stroke-width=".9" stroke-linecap="round" opacity=".7"/>`;
+  case'onion':return`<path d="M-12 3A13 13 0 0 1 12 3" fill="none" stroke="#6a1f5b" stroke-width="5" stroke-linecap="round" opacity=".9"/><path d="M-12 3A13 13 0 0 1 12 3" fill="none" stroke="#d9a8d0" stroke-width="3" stroke-linecap="round" opacity=".85"/><path d="M-11 2A12 12 0 0 1 10 1" fill="none" stroke="#fbeaf7" stroke-width=".9" stroke-linecap="round"/>`;
+  case'olive':return`<circle r="6.6" fill="none" stroke="#17120f" stroke-width="5.2"/><circle r="6.6" fill="none" stroke="#3b302a" stroke-width="1" opacity=".8"/><path d="M-6-3A7 7 0 0 1-2-6.6" fill="none" stroke="#c9c2bb" stroke-width="1.3" stroke-linecap="round" opacity=".75"/>`;
+  case'jal':return`<circle r="8.4" fill="#2f6a1a"/><circle r="7" fill="#5c9e33"/><circle r="5.6" fill="#d5e8a6"/>${[0,1,2,3,4].map(i=>`<ellipse cx="${(Math.cos(i*1.26)*3.2).toFixed(1)}" cy="${(Math.sin(i*1.26)*3.2).toFixed(1)}" rx="1.3" ry=".8" fill="#f7f3d8" transform="rotate(${i*72} ${(Math.cos(i*1.26)*3.2).toFixed(1)} ${(Math.sin(i*1.26)*3.2).toFixed(1)})"/>`).join('')}<circle r="1.6" fill="#eef3cf"/>`;
+  case'pine':return`<path d="M-8.5-6.5L8.5-6.5L6.5 6.5L-6.5 6.5Z" fill="url(#r-pine)" stroke="#c38f25" stroke-width="1" stroke-linejoin="round"/><path d="M-5-4L-4 4M0-5V5M5-4L4 4" stroke="#dca434" stroke-width=".7" opacity=".8"/><path d="M-7-5.5H6" stroke="#fff6c4" stroke-width="1" opacity=".7"/>`;
+  case'chick':return`<path d="${blob(rnd,9)}" fill="url(#r-chk)"/>${sp(3,5,'#3a1a08',.55)}<path d="M-4-4Q0-6 4-3" fill="none" stroke="#f6c58c" stroke-width="1.1" opacity=".6"/>`;
+  case'paneer':return`<rect x="-7.5" y="-7.5" width="15" height="15" rx="2.6" fill="#fdf6e4"/><rect x="-7.5" y="-7.5" width="15" height="15" rx="2.6" fill="url(#r-pan)"/><path d="M-6 2L2-6M-2 6L6-2" stroke="#7e461c" stroke-width="1.7" stroke-linecap="round" opacity=".65"/>`;
+  case'basil':return`<path d="M0-15C11-8 10 8 0 15C-10 8-11-8 0-15Z" fill="url(#r-bas)"/><path d="M0-13V13M0-5L5-9M0 1L6-3M0-5L-5-9M0 1L-6-3" stroke="#7cc36c" stroke-width=".8" opacity=".75" fill="none"/><ellipse cx="-3" cy="-4" rx="2" ry="6" fill="#fff" opacity=".12"/>`;
+  case'sausage':return`<path d="${blob(rnd,6.8,8)}" fill="url(#r-sau)"/>${sp(3,4,'#f0c2ab',.7)}`;
+  case'corn':return`<ellipse rx="3.7" ry="3.1" fill="url(#r-corn)"/><circle cx="-1" cy="-1" r=".9" fill="#fff" opacity=".75"/>`;
+  }return'';
+}
+const RDEFS=`<defs>
+<clipPath id="r-clip"><circle cx="200" cy="200" r="170"/></clipPath><radialGradient id="r-sauce"><stop offset=".72" stop-color="#fff" stop-opacity="0"/><stop offset=".86" stop-color="#fff" stop-opacity=".55"/><stop offset=".93" stop-color="#fff" stop-opacity=".9"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></radialGradient><mask id="r-smask"><circle cx="200" cy="200" r="158" fill="url(#r-sauce)"/></mask>
+<radialGradient id="r-pep" cx=".5" cy=".5" r=".55"><stop offset="0" stop-color="#a8402a"/><stop offset=".55" stop-color="#93301d"/><stop offset=".82" stop-color="#6e1f12"/><stop offset=".93" stop-color="#4a1309"/><stop offset="1" stop-color="#2c0904"/></radialGradient>
+<linearGradient id="r-mush" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#d9c6a6"/><stop offset="1" stop-color="#ab8c62"/></linearGradient>
+<linearGradient id="r-pine" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fbe58a"/><stop offset="1" stop-color="#e8b437"/></linearGradient>
+<radialGradient id="r-chk" cx=".4" cy=".35" r=".7"><stop offset="0" stop-color="#e9b071"/><stop offset=".6" stop-color="#b0652a"/><stop offset="1" stop-color="#6c3410"/></radialGradient>
+<radialGradient id="r-pan" r=".75"><stop offset=".45" stop-color="#d99a4b" stop-opacity="0"/><stop offset="1" stop-color="#c47c32" stop-opacity=".85"/></radialGradient>
+<linearGradient id="r-bas" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#4da046"/><stop offset="1" stop-color="#1a5420"/></linearGradient>
+<radialGradient id="r-sau" cx=".4" cy=".35" r=".7"><stop offset="0" stop-color="#a7674a"/><stop offset="1" stop-color="#4f2414"/></radialGradient>
+<radialGradient id="r-corn" cx=".4" cy=".35" r=".7"><stop offset="0" stop-color="#fff4a8"/><stop offset=".6" stop-color="#f2c12e"/><stop offset="1" stop-color="#c58a0c"/></radialGradient>
+<filter id="r-tex" x="-5%" y="-5%" width="110%" height="110%"><feTurbulence type="fractalNoise" baseFrequency=".9" numOctaves="2" seed="7" result="n"/><feColorMatrix in="n" type="matrix" values=".33 .33 .33 0 .5 .33 .33 .33 0 .5 .33 .33 .33 0 .5 0 0 0 0 1" result="g"/><feBlend in="SourceGraphic" in2="g" mode="multiply" result="m"/><feComposite in="m" in2="SourceAlpha" operator="in" result="t"/><feDropShadow in="t" dx="1" dy="1.8" stdDeviation="1.2" flood-color="#2a1205" flood-opacity=".42"/></filter>
+<filter id="r-blur"><feGaussianBlur stdDeviation="7"/></filter><filter id="r-soft"><feGaussianBlur stdDeviation="1.6"/></filter><filter id="r-wide"><feGaussianBlur stdDeviation="5"/></filter>
+</defs>`;
+function bakeLayer(){let s=91;const r=()=>(s=s*16807%2147483647)/2147483647;let o='';
+  for(let i=0;i<34;i++){const a=r()*6.28,d=158+r()*13;o+=`<ellipse cx="${(200+Math.cos(a)*d).toFixed(1)}" cy="${(200+Math.sin(a)*d).toFixed(1)}" rx="${(3+r()*5).toFixed(1)}" ry="${(2+r()*3).toFixed(1)}" fill="#1e0d04" opacity="${(.45+r()*.4).toFixed(2)}" filter="url(#r-soft)"/>`}
+  for(let i=0;i<22;i++){const a=r()*6.28,d=Math.sqrt(r())*140;o+=`<ellipse cx="${(200+Math.cos(a)*d).toFixed(1)}" cy="${(200+Math.sin(a)*d).toFixed(1)}" rx="${(6+r()*10).toFixed(1)}" ry="${(4+r()*7).toFixed(1)}" fill="#a85a16" opacity=".5" filter="url(#r-wide)" style="mix-blend-mode:multiply"/>`}
+  return`<g class="bk" clip-path="url(#r-clip)">${o}</g>`}
+const BAKE=bakeLayer();
+function realPizza(drop){
+  const k=170/438,sa=SAUCES.find(s=>s.k===B.sauce);
+  let o=RDEFS+`<circle cx="200" cy="207" r="172" fill="#000" opacity=".5" filter="url(#r-blur)"/>`;
+  o+=`<g clip-path="url(#r-clip)"><image href="media/base.jpg" x="${(200-767*k).toFixed(1)}" y="${(200-598*k).toFixed(1)}" width="${(1200*k).toFixed(1)}" height="${(1200*k).toFixed(1)}" preserveAspectRatio="none"/></g>`;
+  if(sa.o)o+=`<g mask="url(#r-smask)"><circle cx="200" cy="200" r="158" fill="${sa.c}" opacity="${sa.o}" style="mix-blend-mode:multiply" filter="url(#r-soft)"/></g>`;
+  o+=`<g filter="url(#r-tex)">`;
+  B.tops.forEach(t=>{let s=hash(t)+11;const rnd=()=>(s=s*16807%2147483647)/2147483647;const pts=[];let tries=0,j=0;
+    while(pts.length<CNT[t]&&tries<600){tries++;const a=rnd()*6.283,d=Math.sqrt(rnd())*138;const x=200+Math.cos(a)*d,y=200+Math.sin(a)*d;if(pts.every(p=>(p[0]-x)**2+(p[1]-y)**2>(t==='corn'?60:240)))pts.push([x,y])}
+    pts.forEach(([x,y])=>{const g=`<g transform="translate(${x.toFixed(1)} ${y.toFixed(1)}) rotate(${Math.floor(rnd()*360)})">${realPiece(t,rnd)}</g>`;o+=drop===t?`<g class="drop" style="animation-delay:${(j++*35)}ms">${g}</g>`:g})});
+  return o+`</g>`+BAKE;
+}
+const stage=$('#stage');
+function drawB(drop){
+  const sz=SIZES[B.size],mult=[.8,1,1.3][B.size],area=[.51,1,1.65][B.size];
+  const price=sz.p+B.tops.reduce((a,k)=>a+TOP[k].p*mult,0);
+  $('#sizes').innerHTML=SIZES.map((s,i)=>`<button class="chip" aria-pressed="${i===B.size}" data-size="${i}">${s.k}<small>${money(s.p)}</small></button>`).join('');
+  $('#sauces').innerHTML=SAUCES.map(s=>`<button class="chip" aria-pressed="${s.k===B.sauce}" data-sauce="${s.k}">${s.n}</button>`).join('');
+  $('#tops').innerHTML=Object.entries(TOP).map(([k,t])=>`<button class="chip" aria-pressed="${B.tops.includes(k)}" data-top="${k}">${t.n}<small>+${money(t.p*mult)}</small></button>`).join('');
+  $('#tcount').textContent=`${B.tops.length} of 8`;
+  $('#bprice').textContent=money(price);
+  $('#bdesc').textContent=`${sz.k} ${SAUCES.find(s=>s.k===B.sauce).n.toLowerCase()}, ${B.tops.length?B.tops.map(k=>TOP[k].n.toLowerCase()).join(', '):'cheese only'}`;
+  const kc=KCAL.base[B.size]+B.tops.reduce((a,k)=>a+KCAL[k]*area,0);
+  $('#slab').textContent=`${sz.k} · ${sz.sl} slices · about ${Math.round(kc/sz.sl/10)*10} kcal a slice`;
+  $('#pz').innerHTML=realPizza(drop);
+  $('#pzs').style.transform=`scale(${sz.sc})`;
+  B.price=price;
+  if(!baking){baked=false;stage.classList.remove('baked')}
+  $('#bake').textContent=baked?'Baked · fire again':'Fire it up · 90 sec';
+}
+drawB();
+$('.opts').addEventListener('click',e=>{const b=e.target.closest('.chip');if(!b||baking)return;
+  if(b.dataset.size)B.size=+b.dataset.size;
+  if(b.dataset.sauce)B.sauce=b.dataset.sauce;
+  let pk;
+  if(b.dataset.top){const k=b.dataset.top;if(B.tops.includes(k))B.tops=B.tops.filter(x=>x!==k);else if(B.tops.length<8){B.tops.push(k);pk=k}else toast('Up to eight toppings')}
+  drawB(pk)});
+$('#breset').onclick=()=>{if(baking)return;B.tops=[];drawB()};
+$('#surprise').onclick=()=>{if(baking)return;const keys=Object.keys(TOP).sort(()=>Math.random()-.5).slice(0,3+Math.floor(Math.random()*3));
+  B.sauce=SAUCES[Math.floor(Math.random()*SAUCES.length)].k;B.tops=[];drawB();
+  keys.forEach((k,i)=>setTimeout(()=>{B.tops.push(k);drawB(k)},350*(i+1)))};
+$('#bake').onclick=()=>{if(baking)return;baking=true;stage.classList.remove('baked');stage.classList.add('baking');const t0=performance.now(),D=reduce?300:3600;
+  const tk=t=>{const k=Math.min(1,(t-t0)/D);$('#btimer').textContent=k<1?`${Math.ceil(90*(1-k))} sec at 450°C`:'';if(k<1)requestAnimationFrame(tk);else{baking=false;baked=true;stage.classList.remove('baking');stage.classList.add('baked');$('#bake').textContent='Baked · fire again';toast('Out of the oven. Looking good!')}};requestAnimationFrame(tk)};
+$('#badd').onclick=()=>{const nm=$('#bname').value.trim();add({n:nm||'Build your own',o:$('#bdesc').textContent,p:B.price})};
+const escB=s=>String(s).replace(/[&<>"']/g,c=>"&#"+c.charCodeAt(0)+";");
+let saved=[];try{saved=JSON.parse(localStorage.getItem('fh-saved')||'[]')}catch(e){}
+const renderSaved=()=>{$('#saved').innerHTML=saved.map((s,i)=>`<span class="sv"><button data-load="${i}">${escB(s.name)}</button><button data-del="${i}" aria-label="Delete ${escB(s.name)}">×</button></span>`).join('')};
+$('#bsave').onclick=()=>{const nm=$('#bname').value.trim();if(!nm){toast('Give your pizza a name first');$('#bname').focus();return}
+  saved=[{name:nm,size:B.size,sauce:B.sauce,tops:[...B.tops]},...saved.filter(s=>s.name!==nm)].slice(0,6);try{localStorage.setItem('fh-saved',JSON.stringify(saved))}catch(e){}renderSaved();toast(`Saved ${nm}`)};
+$('#saved').addEventListener('click',e=>{const l=e.target.closest('[data-load]'),d=e.target.closest('[data-del]');
+  if(l&&!baking){const s=saved[+l.dataset.load];B={size:s.size,sauce:s.sauce,tops:[...s.tops]};$('#bname').value=s.name;drawB()}
+  if(d){saved.splice(+d.dataset.del,1);try{localStorage.setItem('fh-saved',JSON.stringify(saved))}catch(er){}renderSaved()}});
+renderSaved();
+/* ---------- deals ---------- */
+const DEALS=[{n:'Tuesday two-for',o:'2 × 14" classics',p:36},{n:'Family night',o:'2 signature, knots, 2 L',p:49},{n:'Lunch slice',o:'2 slices + pop',p:9.5}];
+document.querySelectorAll('[data-deal]').forEach(b=>b.onclick=()=>add(DEALS[+b.dataset.deal]));
+/* ---------- locations ---------- */
+const LOCS=[
+ {n:'Guildford',a:'10355 152 St, Surrey, BC',ph:'604-555-0142',h:'Mon–Thu 11 am – 10 pm<br>Fri–Sat 11 am – midnight<br>Sun 12 pm – 9 pm',x:'Seats 60, patio in summer'},
+ {n:'Newton',a:'7380 King George Blvd, Surrey, BC',ph:'604-555-0178',h:'Mon–Thu 11 am – 10 pm<br>Fri–Sat 11 am – midnight<br>Sun 12 pm – 9 pm',x:'Takeout and delivery'},
+ {n:'Fleetwood',a:'15955 Fraser Hwy, Surrey, BC',ph:'604-555-0193',h:'Mon–Thu 11 am – 10 pm<br>Fri–Sat 11 am – midnight<br>Sun 12 pm – 9 pm',x:'Family room, kids eat free Mon'}
+];
+$('#locs').innerHTML=LOCS.map(l=>`<div class="loc"><h3>${l.n}</h3><dl><dt>Address</dt><dd>${l.a}</dd><dt>Phone</dt><dd class="nw">${l.ph}</dd><dt>Hours</dt><dd>${l.h}</dd><dt>Good to know</dt><dd>${l.x}</dd></dl></div>`).join('');
+const ZONES={V3R:'Guildford',V3T:'Guildford',V4N:'Fleetwood',V3S:'Fleetwood',V4P:'Fleetwood',V3W:'Newton',V3X:'Newton',V4A:'Newton',V3V:'Newton',V4L:'Newton'};
+const chk=()=>{const v=$('#pc').value.toUpperCase().replace(/\s/g,'').slice(0,3),o=$('#pcout');
+  if(!/^V\d[A-Z]$/.test(v)){o.className='out no';o.textContent='Enter a BC postal code that starts with V, for example V3W.';return}
+  const z=ZONES[v];if(z){o.className='out ok';o.textContent=`Yes. ${v} is served by our ${z} kitchen, about 30 to 40 minutes. $4.99 delivery, free over $40.`}
+  else{o.className='out no';o.textContent=`${v} is outside our delivery area, but pickup is quick from any of our three kitchens.`}};
+$('#pcgo').onclick=chk;$('#pc').addEventListener('keydown',e=>{if(e.key==='Enter')chk()});
+/* ---------- cart ---------- */
+let cart=[],mode='pickup';
+try{const s=JSON.parse(localStorage.getItem('fh-cart')||'null');if(s){cart=s.cart||[];mode=s.mode||'pickup'}}catch(e){}
+const save=()=>{try{localStorage.setItem('fh-cart',JSON.stringify({cart,mode}))}catch(e){}};
+function add(it){const f=cart.find(c=>c.n===it.n&&c.o===it.o);if(f)f.q++;else cart.push({...it,q:1});save();renderCart();toast(`Added ${it.n}`);const cb=$('#openCart');cb.classList.remove('bump');void cb.offsetWidth;cb.classList.add('bump')}
+function renderCart(){
+  $('#count').textContent=cart.reduce((a,c)=>a+c.q,0);
+  $('#items').innerHTML=cart.length?cart.map((c,i)=>`<div class="it"><strong>${c.n}</strong><small>${c.o||''} · ${money(c.p*c.q)}</small><div class="qty"><button data-q="${i}" data-d="-1" aria-label="One less">−</button><span>${c.q}</span><button data-q="${i}" data-d="1" aria-label="One more">+</button></div></div>`).join(''):'<p style="padding:24px 0;color:var(--mute)">Your cart is empty. Try the Butter Chicken pizza.</p>';
+  const sub=cart.reduce((a,c)=>a+c.p*c.q,0),del=mode==='delivery'&&sub>0&&sub<40?4.99:0,tax=sub*.05,tot=sub+del+tax;
+  $('#sum').innerHTML=`<span>Subtotal</span><span>${money(sub)}</span><span>Delivery</span><span>${mode==='delivery'?(del?money(del):'Free'):'—'}</span><span>GST 5%</span><span>${money(tax)}</span><span class="t">Total</span><span class="t">${money(tot)}</span>`;
+  document.querySelectorAll('[data-mode]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.mode===mode));
+  $('#checkout').disabled=!cart.length;$('#checkout').style.opacity=cart.length?1:.5;
+}
+renderCart();
+$('#items').addEventListener('click',e=>{const b=e.target.closest('[data-q]');if(!b)return;const c=cart[+b.dataset.q];c.q+=+b.dataset.d;if(c.q<1)cart.splice(+b.dataset.q,1);save();renderCart()});
+document.querySelectorAll('[data-mode]').forEach(b=>b.onclick=()=>{mode=b.dataset.mode;save();renderCart()});
+const open=v=>{$('#drawer').classList.toggle('open',v);$('#scrim').classList.toggle('open',v);$('#cko').textContent=''};
+$('#openCart').onclick=()=>open(true);$('#closeCart').onclick=()=>open(false);$('#scrim').onclick=()=>open(false);
+document.addEventListener('keydown',e=>{if(e.key==='Escape')open(false)});
+let trT;
+$('#checkout').onclick=()=>{if(!cart.length)return;const n=100+Math.floor(Math.random()*900);const del=mode==='delivery';cart=[];save();renderCart();
+  $('#cko').className='out ok';$('#cko').textContent='';const tr=$('#track');tr.hidden=false;$('#trno').textContent=`Order #FH${n}`;$('#trlast').textContent=del?'Out for delivery':'Ready for pickup';
+  const steps=[...document.querySelectorAll('#trs li')],tot=del?35:18,t0=performance.now(),D=20000;cancelAnimationFrame(trT);
+  const tick=t=>{const k=Math.min(1,(t-t0)/D),st=Math.min(3,Math.floor(k*4));$('#trbar').style.width=(k*100)+'%';
+    steps.forEach((s,i)=>{s.className=i<st?'done':i===st?'now':''});
+    $('#treta').textContent=k<1?`about ${Math.max(1,Math.ceil(tot*(1-k)))} min`:(del?'At your door':'Ready now');if(k<1)trT=requestAnimationFrame(tick);else steps.forEach(s=>s.className='done')};
+  trT=requestAnimationFrame(tick)};
+/* ---------- catering ---------- */
+$('#cform').addEventListener('submit',e=>{e.preventDefault();const o=$('#cout');
+  const miss=['cname','cphone','cdate'].filter(id=>!$('#'+id).value.trim());const g=+$('#cguests').value;
+  if(miss.length){o.className='out no';o.textContent='Please add your name, phone and event date.';return}
+  if(!(g>=10&&g<=300)){o.className='out no';o.textContent='Guests must be between 10 and 300.';return}
+  o.className='out ok';o.textContent=`Thanks, ${$('#cname').value.trim()}. Estimate for ${g} guests from ${money(g*18)}. (Demo: nothing was sent.)`});
+/* ---------- featured photos ---------- */
+const FEAT=[
+ {n:'Margherita',img:'margherita',d:'Tomato, mozzarella, basil',p:21},
+ {n:'Veggie Garden',img:'veggie',d:'Peppers, mushrooms, olives',p:24},
+ {n:'Funghi Bianca',img:'box',d:'Garlic cream, mushrooms',p:26},
+ {n:'Meat Feast',img:'pepperoni',d:'Ham, beef, bacon, onion',p:27}
+];
+$('#feat').innerHTML=FEAT.map((f,i)=>`<button class="fcard" data-f="${i}" aria-label="Add ${f.n} 14 inch, ${money(f.p)}"><img src="media/${f.img}.jpg" alt=""><div class="fi"><h3>${f.n}</h3><span>${f.d}<i class="plus">+</i></span><span><b>${money(f.p)}</b></span></div></button>`).join('');
+$('#feat').addEventListener('click',e=>{const b=e.target.closest('[data-f]');if(b){const f=FEAT[+b.dataset.f];add({n:f.n,o:'14"',p:f.p})}});
+/* ---------- image retry ---------- */
+addEventListener('error',e=>{const el=e.target;if(!(el instanceof HTMLImageElement))return;const n=+(el.dataset.retry||0);if(n>=3)return;el.dataset.retry=n+1;const src=el.getAttribute('src');setTimeout(()=>{el.removeAttribute('src');requestAnimationFrame(()=>el.setAttribute('src',src))},700*(n+1))},true);
+/* ---------- gallery ---------- */
+const GAL=[['trio','Three pizzas by the fire'],['topview','Calzone, veggie and four cheese'],['slices','A slice of everything'],['tray','Family tray night'],['box','Ready for delivery'],['hero','The oven at full heat']];
+const gal=$('#gal');
+const gstep=d=>{const w=gal.firstElementChild.getBoundingClientRect().width+16;gal.scrollBy({left:d*w,behavior:'smooth'})};
+$('#gprev').onclick=()=>gstep(-1);$('#gnext').onclick=()=>gstep(1);
+gal.addEventListener('keydown',e=>{if(e.key==='ArrowRight'){e.preventDefault();gstep(1)}if(e.key==='ArrowLeft'){e.preventDefault();gstep(-1)}});
+/* ---------- video ---------- */
+const vid=$('#vid');
+if(matchMedia('(prefers-reduced-motion: reduce)').matches){vid.removeAttribute('autoplay');vid.pause()}
+/* ---------- count-up ---------- */
+const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
+const countIO=new IntersectionObserver(es=>es.forEach(en=>{if(!en.isIntersecting||reduce)return;const el=en.target,to=+el.dataset.count,t0=performance.now();countIO.unobserve(el);
+  const step=t=>{const k=Math.min(1,(t-t0)/1200);el.textContent=Math.round(to*(1-(1-k)**3));if(k<1)requestAnimationFrame(step)};requestAnimationFrame(step)}),{threshold:.6});
+document.querySelectorAll('[data-count]').forEach(el=>countIO.observe(el));
+/* ---------- reviews ---------- */
+const SAMPLE=[
+ {n:'Harpreet S.',l:'Newton',r:5,d:'2 days ago',t:'The butter chicken pizza is unreal. Crust was charred and chewy, and it arrived hot in 30 minutes.'},
+ {n:'Megan T.',l:'Guildford',r:5,d:'1 week ago',t:'Best Margherita I have had in Surrey. Lovely patio and the staff remembered our order.'},
+ {n:'Daniel K.',l:'Delivery',r:4,d:'1 week ago',t:'Great Fraser Fire pizza, properly spicy. Garlic knots could have been warmer.'},
+ {n:'Priya R.',l:'Fleetwood',r:5,d:'2 weeks ago',t:'Kids eat free Monday is a lifesaver. The paneer tikka pizza is our family favourite.'},
+ {n:'Jordan L.',l:'Guildford',r:5,d:'3 weeks ago',t:'Ordered catering for 60 at the office. Everything on time and the vegetarian options were labelled clearly.'},
+ {n:'Aman G.',l:'Newton',r:4,d:'1 month ago',t:'Solid lunch slice deal. Busy at noon, so order ahead on the site.'}
+];
+let mine=[];try{mine=JSON.parse(localStorage.getItem('fh-reviews')||'[]')}catch(e){}
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const COLS=['#c8261b','#2e7a34','#d9692a','#7d4a32','#9b3b7a','#1d6fa5'];
+const starStr=r=>'★'.repeat(r)+'☆'.repeat(5-r);
+function renderRev(fresh){
+  const all=[...mine,...SAMPLE],n=all.length,avg=all.reduce((a,x)=>a+x.r,0)/n;
+  $('#ravg').textContent=avg.toFixed(1);$('#rstars').textContent=starStr(Math.round(avg));$('#rcount').textContent=`from ${n} reviews`;
+  $('#rbars').innerHTML=[5,4,3,2,1].map(s=>{const c=all.filter(x=>x.r===s).length;return`<div class="rbar"><span>${s} ★</span><i><b style="width:${c/n*100}%"></b></i><span>${c}</span></div>`}).join('');
+  $('#rlist').innerHTML=all.map((x,i)=>`<article class="rc${fresh&&i===0?' new':''}"><div class="rwho"><span class="av" style="background:${COLS[i%COLS.length]}">${esc(x.n.charAt(0).toUpperCase())}</span><div><strong>${esc(x.n)}</strong><small>${esc(x.l)} · ${esc(x.d)}</small></div></div><div class="stars" aria-label="${x.r} out of 5">${starStr(x.r)}</div><p>${esc(x.t)}</p></article>`).join('');
+}
+renderRev();
+let rating=0;
+$('#pick').innerHTML=[1,2,3,4,5].map(i=>`<button type="button" role="radio" aria-checked="false" aria-label="${i} star${i>1?'s':''}" data-r="${i}">★</button>`).join('');
+const paint=v=>document.querySelectorAll('#pick button').forEach(b=>{b.classList.toggle('on',+b.dataset.r<=v);b.setAttribute('aria-checked',+b.dataset.r===rating)});
+$('#pick').addEventListener('click',e=>{const b=e.target.closest('[data-r]');if(b){rating=+b.dataset.r;paint(rating)}});
+$('#pick').addEventListener('mouseover',e=>{const b=e.target.closest('[data-r]');if(b)paint(+b.dataset.r)});
+$('#pick').addEventListener('mouseleave',()=>paint(rating));
+$('#fb').addEventListener('submit',e=>{e.preventDefault();const o=$('#fbout'),t=$('#fbtext').value.trim();
+  if(!rating){o.className='out no';o.textContent='Please choose a star rating.';return}
+  if(t.length<10){o.className='out no';o.textContent='Please write a few words about your visit.';return}
+  mine.unshift({n:$('#fbname').value.trim()||'Guest',l:$('#fbloc').value,r:rating,d:'Just now',t});
+  try{localStorage.setItem('fh-reviews',JSON.stringify(mine))}catch(er){}
+  renderRev(true);$('#fb').reset();rating=0;paint(0);o.className='out ok';o.textContent='Thanks! Your review is posted (saved in this browser only for the demo).'});
+/* ---------- live pickup waits ---------- */
+const KW=[['Guildford',16],['Newton',21],['Fleetwood',12]];
+const drawW=()=>{$('#waits').innerHTML=KW.map(([n,m])=>{const v=Math.max(8,Math.round(m+(Math.random()*6-3)));return`<div class="wt"><span>${n}</span><i><b style="width:${Math.min(100,v/30*100)}%"></b></i><em>~${v} min</em></div>`}).join('')};
+drawW();setInterval(drawW,8000);
+/* ---------- embers ---------- */
+{
+  const cv=$('#emb'),cx=cv.getContext('2d'),hero=$('#top');let W=0,H=0,P=[],run=true;
+  const size=()=>{const r=hero.getBoundingClientRect(),d=Math.min(devicePixelRatio||1,2);W=r.width;H=r.height;cv.width=W*d;cv.height=H*d;cx.setTransform(d,0,0,d,0,0)};
+  const spawn=()=>({x:W*(.35+Math.random()*.65),y:H+10,vx:(Math.random()-.5)*.5,vy:-(0.6+Math.random()*1.4),r:.8+Math.random()*2.2,life:0,max:200+Math.random()*260,w:Math.random()*6.28});
+  const emRO=new ResizeObserver(size);emRO.observe(hero);size();
+  const emIO=new IntersectionObserver(es=>{run=es[0].isIntersecting;if(run)requestAnimationFrame(tick)});emIO.observe(hero);
+  function tick(){if(!run||reduce)return;cx.clearRect(0,0,W,H);
+    if(P.length<70&&Math.random()<.5)P.push(spawn());
+    P=P.filter(p=>p.life<p.max&&p.y>-10);
+    for(const p of P){p.life++;p.w+=.05;p.x+=p.vx+Math.sin(p.w)*.4;p.y+=p.vy;const a=Math.sin(Math.PI*p.life/p.max);
+      const g=cx.createRadialGradient(p.x,p.y,0,p.x,p.y,p.r*4);g.addColorStop(0,`rgba(255,214,120,${a})`);g.addColorStop(.35,`rgba(255,120,40,${a*.7})`);g.addColorStop(1,'rgba(255,80,20,0)');
+      cx.fillStyle=g;cx.beginPath();cx.arc(p.x,p.y,p.r*4,0,6.28);cx.fill()}
+    requestAnimationFrame(tick)}
+}
+/* ---------- party planner ---------- */
+let app=3;
+function plan(){
+  const g=+$('#pg').value,vs=+$('#pv').value/100;$('#pgo').textContent=g;$('#pvo').textContent=Math.round(vs*100)+'%';
+  const S=g*app;let l=Math.floor(S/12),m=0;const r=S-l*12;if(r>0){if(r<=8)m=1;else l++}
+  const n=l+m,veg=vs>0?Math.max(1,Math.round(n*vs)):0,cost=l*33+m*24,left=l*12+m*8-S;
+  $('#prec').innerHTML=`<b>${l?l+' × 18"':''}${l&&m?' + ':''}${m?m+' × 14"':''}</b> for ${g} guests`;
+  $('#pies').innerHTML=Array.from({length:n},(_,i)=>`<i class="${i<l?'big':''}" style="background-image:url(media/${i>=n-veg?'veggie':'logo'}.jpg);animation-delay:${i*40}ms" title="${i>=n-veg?'Vegetarian':'Meat'}"></i>`).join('');
+  $('#pnums').innerHTML=`<div><strong>${S}</strong><span>slices needed</span></div><div><strong>${veg}</strong><span>vegetarian pizzas</span></div><div><strong>${left}</strong><span>spare slices</span></div><div><strong>${money(cost)}</strong><span>approx. before tax</span></div>`;
+  plan.v={l,m,veg,cost,g};
+}
+$('#pg').oninput=plan;$('#pv').oninput=plan;
+$('#papp').addEventListener('click',e=>{const b=e.target.closest('[data-a]');if(!b)return;app=+b.dataset.a;$('#papp').querySelectorAll('button').forEach(x=>x.setAttribute('aria-pressed',x===b));plan()});
+plan();
+$('#padd').onclick=()=>{const v=plan.v;add({n:`Party order for ${v.g}`,o:`${v.l?v.l+' × 18"':''}${v.l&&v.m?', ':''}${v.m?v.m+' × 14"':''}, ${v.veg} vegetarian`,p:v.cost})};
+/* ---------- emblem logo ---------- */
+const emblem=(id,big)=>`<svg class="emb" viewBox="0 0 100 100" aria-hidden="true"><defs>
+<path id="${id}c" d="M50,50 m-38.5,0 a38.5,38.5 0 1,1 77,0 a38.5,38.5 0 1,1 -77,0"/>
+<clipPath id="${id}k"><circle cx="50" cy="50" r="27.5"/></clipPath><clipPath id="${id}o"><circle cx="50" cy="50" r="49"/></clipPath>
+<linearGradient id="${id}g" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#ffe29a"/><stop offset=".45" stop-color="#f2b23a"/><stop offset="1" stop-color="#a86a12"/></linearGradient>
+<linearGradient id="${id}s" x1="0" x2="1"><stop offset="0" stop-color="#fff" stop-opacity="0"/><stop offset=".5" stop-color="#fff" stop-opacity=".55"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></linearGradient>
+<radialGradient id="${id}f" cx=".5" cy=".8" r=".8"><stop offset="0" stop-color="#fff3b0"/><stop offset=".5" stop-color="#ffb02e"/><stop offset="1" stop-color="#e2441c"/></radialGradient></defs>
+<circle cx="50" cy="50" r="49" fill="#1a0f0a"/><circle cx="50" cy="50" r="48" fill="none" stroke="url(#${id}g)" stroke-width="2.4"/>
+<circle cx="50" cy="50" r="30.5" fill="none" stroke="url(#${id}g)" stroke-width="1.6"/>
+<g class="ring"><text font-family="DM Sans,Arial,sans-serif" font-weight="700" font-size="8.6" fill="url(#${id}g)"><textPath href="#${id}c" textLength="238" lengthAdjust="spacing">CRUST &amp; CO. ✦ PIZZERIA ✦ SURREY BC ✦</textPath></text></g>
+<g clip-path="url(#${id}k)"><image class="pzi" href="media/logo.jpg" x="20.1" y="8" width="62.2" height="93.3" preserveAspectRatio="none"/></g>
+<circle cx="50" cy="50" r="27.5" fill="none" stroke="rgba(0,0,0,.45)" stroke-width="2"/>
+<g clip-path="url(#${id}o)"><rect class="shine" x="-30" y="0" width="22" height="100" fill="url(#${id}s)" transform="skewX(-20)"/></g></svg>`;
+document.querySelectorAll('[data-emblem]').forEach((el,i)=>{el.innerHTML=emblem('em'+i)});
+/* ---------- splash ---------- */
+{const sp=$('#splash');let gone=false;const go=()=>{if(gone||!sp)return;gone=true;sp.classList.add('out');setTimeout(()=>sp.remove(),700)};if(document.readyState==='complete')setTimeout(go,900);else{addEventListener('load',()=>setTimeout(go,700));setTimeout(go,2600)}}
+/* ---------- headline words ---------- */
+{const h=$('.hero h1');if(h&&!reduce){h.innerHTML=h.textContent.split(' ').map((w,i)=>`<span class="w" style="animation-delay:${.25+i*.09}s">${w}</span>`).join(' ')}}
+/* ---------- marquee ---------- */
+{const im=['media/margherita.jpg','media/m/butter.jpg','media/veggie.jpg','media/m/fire.jpg','media/box.jpg','media/m/paneer.jpg','media/p/cheese.jpg','media/m/hawaiian.jpg','media/m/bbq.jpg','media/logo.jpg'];
+ $('#mq').innerHTML=[...im,...im].map(s=>`<img src="${s}" alt="">`).join('')}
+/* ---------- video reel ---------- */
+{const vcs=document.querySelectorAll('.vc');const fine=matchMedia('(hover:hover)').matches;
+ const vIO=new IntersectionObserver(es=>es.forEach(en=>{const v=en.target.querySelector('video');if(en.isIntersecting&&!reduce){v.play().catch(()=>{});en.target.classList.add('play')}else if(!en.isIntersecting){v.pause();en.target.classList.remove('play')}}),{threshold:.5});
+ vcs.forEach(f=>{vIO.observe(f);const v=f.querySelector('video');f.tabIndex=0;f.setAttribute('role','button');
+   f.addEventListener('mouseenter',()=>{if(!reduce){v.play().catch(()=>{});f.classList.add('play')}});
+   
+   const open=()=>{const lv=$('#lbv');lv.src=f.dataset.v;$('#lbx').hidden=false;lv.play().catch(()=>{});$('#lbc').focus()};
+   f.addEventListener('click',open);f.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();open()}})});
+ const close=()=>{const lv=$('#lbv');lv.pause();lv.removeAttribute('src');lv.load();$('#lbx').hidden=true};
+ $('#lbc').onclick=close;$('#lbx').addEventListener('click',e=>{if(e.target.id==='lbx')close()});document.addEventListener('keydown',e=>{if(e.key==='Escape'&&!$('#lbx').hidden)close()})}
+/* ---------- scroll: progress, parallax, back to top ---------- */
+{const pr=$('#prog'),tt=$('#totop'),ring=$('#ttr'),pxs=[...document.querySelectorAll('.px')];let tk=false;
+ const upd=()=>{tk=false;const h=document.documentElement,max=h.scrollHeight-innerHeight,k=max>0?scrollY/max:0;pr.style.width=(k*100)+'%';tt.classList.toggle('on',scrollY>700);ring.style.strokeDashoffset=(150.8*(1-k)).toFixed(1);
+   if(!reduce)pxs.forEach(el=>{const r=el.parentElement.getBoundingClientRect();if(r.bottom<0||r.top>innerHeight)return;const c=(r.top+r.height/2-innerHeight/2);el.style.transform=`translateY(${(-c*(+el.dataset.px)).toFixed(1)}px)`})};
+ addEventListener('scroll',()=>{if(!tk){tk=true;requestAnimationFrame(upd)}},{passive:true});upd();
+ tt.onclick=()=>scrollTo({top:0,behavior:reduce?'auto':'smooth'})}
+/* ---------- reveal on scroll ---------- */
+if(!reduce&&'IntersectionObserver' in window){
+ const sel='.head,.fcard,.card,.deal,.loc,.hcard,.acard,.rc,.ing,.vc,.si,.steps>div,.feat,.pform,.pout,.rsum,.fb,.vbox,.check,form.f,.frames';
+ const rvIO=new IntersectionObserver(es=>es.forEach(en=>{if(!en.isIntersecting)return;const el=en.target;rvIO.unobserve(el);el.classList.add('in');setTimeout(()=>el.classList.remove('rv','in'),1300)}),{threshold:.12,rootMargin:'0px 0px -40px 0px'});
+ const tag=()=>document.querySelectorAll(sel).forEach(el=>{if(el.dataset.rvd)return;el.dataset.rvd=1;const r=el.getBoundingClientRect();if(r.top<innerHeight)return;const sib=[...el.parentElement.children].indexOf(el);el.style.setProperty('--d',(Math.min(sib,5)*.08)+'s');el.classList.add('rv');rvIO.observe(el)});
+ tag();const rvMO=new MutationObserver(()=>tag());rvMO.observe($('#grid'),{childList:true});
+}
+/* ---------- tilt on hover ---------- */
+if(matchMedia('(hover:hover) and (pointer:fine)').matches&&!reduce){
+ document.addEventListener('mousemove',e=>{const c=e.target.closest&&e.target.closest('.fcard,.ing,.deal');if(!c)return;const r=c.getBoundingClientRect(),x=(e.clientX-r.left)/r.width-.5,y=(e.clientY-r.top)/r.height-.5;c.classList.add('tilt');c.style.transform=`perspective(800px) rotateY(${(x*10).toFixed(2)}deg) rotateX(${(-y*10).toFixed(2)}deg) translateY(-4px)`});
+ document.addEventListener('mouseout',e=>{const c=e.target.closest&&e.target.closest('.fcard,.ing,.deal');if(c&&!c.contains(e.relatedTarget)){c.style.transform='';c.classList.remove('tilt')}});
+}
+/* ---------- opening hours ---------- */
+{
+const DAYS=['Sunday','Monday','Tuesday','Wednesday','Thursday','Friday','Saturday'];
+const HRS=[[12,21],[11,22],[11,22],[11,22],[11,22],[11,24],[11,24]];
+const t12=h=>h===24||h===0?'midnight':h===12?'12 pm':h>12?(h-12)+' pm':h+' am';
+const now=()=>{const p={};new Intl.DateTimeFormat('en-US',{timeZone:'America/Vancouver',weekday:'short',hour:'numeric',minute:'numeric',hour12:false}).formatToParts(new Date()).forEach(x=>p[x.type]=x.value);return{d:['Sun','Mon','Tue','Wed','Thu','Fri','Sat'].indexOf(p.weekday),m:(+p.hour%24)*60+ +p.minute}};
+$('#htab').innerHTML=DAYS.map((d,i)=>'<tr data-d="'+i+'"><td>'+d+'</td><td><span class="lbl">Opens</span>'+t12(HRS[i][0])+'</td><td><span class="lbl">Closes</span>'+t12(HRS[i][1])+'</td></tr>').join('');
+const upd=()=>{const {d,m}=now(),[o,c]=HRS[d],open=m>=o*60&&m<c*60;
+ document.querySelectorAll('#htab tr').forEach(r=>r.classList.toggle('today',+r.dataset.d===d));
+ let msg,cd;
+ if(open){const left=c*60-m;msg='Open now · closes '+t12(c);cd=left<=60?'Closing soon: '+left+' minutes left to order.':'Closes in '+Math.floor(left/60)+' h '+(left%60)+' min.'}
+ else{const nd=m<o*60?d:(d+1)%7,when=m<o*60?'today':nd===(d+1)%7?'tomorrow':DAYS[nd];msg='Closed · opens '+t12(HRS[nd][0])+' '+when;cd='Pre-order online now and pick it up when we open.'}
+ const st=$('#hstat');st.classList.toggle('shut',!open);st.querySelector('span').textContent=msg;$('#cdown').textContent=cd;
+ const hb=$('#hbadge');if(hb){hb.querySelector('span').textContent=open?'Open now · closes '+t12(c):msg;hb.querySelector('.dot').style.background=open?'':'#e0473a';hb.querySelector('.dot').style.animation=open?'':'none'}
+};
+upd();setInterval(upd,30000);
+}
+/* ---------- toast ---------- */
+let tt;function toast(m){const t=$('#toast');t.textContent=m;t.classList.add('on');clearTimeout(tt);tt=setTimeout(()=>t.classList.remove('on'),1600)}
+}
+</script>
+</body>
+</html>
