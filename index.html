@@ -670,7 +670,7 @@ footer .small{color:#b5a59c;margin-top:24px;padding-top:16px;border-top:1px soli
     <div><span class="flogo" data-emblem style="display:block"></span><h3>Crust &amp; Co. Pizzeria</h3><p>Wood-fired pizza from Surrey, British Columbia. Dough made fresh every morning, mozzarella from the Fraser Valley.</p></div>
     <div><h3>Order</h3><ul><li><a href="#menu">Menu</a></li><li><a href="#build">Build your own</a></li><li><a href="#deals">Deals</a></li><li><a href="#catering">Catering</a></li></ul></div>
     <div><h3>Visit</h3><ul><li><a href="#locations">Guildford</a></li><li><a href="#locations">Newton</a></li><li><a href="#locations">Fleetwood</a></li></ul></div>
-    <div><h3>Contact</h3><ul><li class="nw">604-555-0142</li><li>hello@crustandco.example</li><li>Unit 108, 10355 152 St, Surrey, BC (temporary)</li><li>Mon–Thu 11 am – 10 pm</li><li>Fri–Sat 11 am – midnight</li><li>Sun 12 pm – 9 pm</li></ul></div>
+    <div><h3>Contact</h3><ul><li class="nw">604-555-0142</li><li>hello@crustandco.example</li><li>Unit 108, 10355 152 St, Surrey, BC (temporary)</li><li>Mon–Thu 8 am – 10 pm</li><li>Fri–Sat 8 am – midnight</li><li>Sun 8 am – 9 pm</li></ul></div>
   </div>
   <p class="small">Sample website for a demo: the business, addresses, phone numbers, prices and reviews are made up, and orders are not sent anywhere. Photos and video from Pexels, free to use.</p>
 </div></footer>
@@ -890,9 +890,9 @@ const DEALS=[{n:'Tuesday two-for',o:'2 × 14" classics',p:36},{n:'Family night',
 document.querySelectorAll('[data-deal]').forEach(b=>b.onclick=()=>add(DEALS[+b.dataset.deal]));
 /* ---------- locations ---------- */
 const LOCS=[
- {n:'Guildford',a:'10355 152 St, Surrey, BC',ph:'604-555-0142',h:'Mon–Thu 11 am – 10 pm<br>Fri–Sat 11 am – midnight<br>Sun 12 pm – 9 pm',x:'Seats 60, patio in summer'},
- {n:'Newton',a:'7380 King George Blvd, Surrey, BC',ph:'604-555-0178',h:'Mon–Thu 11 am – 10 pm<br>Fri–Sat 11 am – midnight<br>Sun 12 pm – 9 pm',x:'Takeout and delivery'},
- {n:'Fleetwood',a:'15955 Fraser Hwy, Surrey, BC',ph:'604-555-0193',h:'Mon–Thu 11 am – 10 pm<br>Fri–Sat 11 am – midnight<br>Sun 12 pm – 9 pm',x:'Family room, kids eat free Mon'}
+ {n:'Guildford',a:'10355 152 St, Surrey, BC',ph:'604-555-0142',h:'Mon–Thu 8 am – 10 pm<br>Fri–Sat 8 am – midnight<br>Sun 8 am – 9 pm',x:'Seats 60, patio in summer'},
+ {n:'Newton',a:'7380 King George Blvd, Surrey, BC',ph:'604-555-0178',h:'Mon–Thu 8 am – 10 pm<br>Fri–Sat 8 am – midnight<br>Sun 8 am – 9 pm',x:'Takeout and delivery'},
+ {n:'Fleetwood',a:'15955 Fraser Hwy, Surrey, BC',ph:'604-555-0193',h:'Mon–Thu 8 am – 10 pm<br>Fri–Sat 8 am – midnight<br>Sun 8 am – 9 pm',x:'Family room, kids eat free Mon'}
 ];
 $('#locs').innerHTML=LOCS.map(l=>`<div class="loc"><h3>${l.n}</h3><dl><dt>Address</dt><dd>${l.a}</dd><dt>Phone</dt><dd class="nw">${l.ph}</dd><dt>Hours</dt><dd>${l.h}</dd><dt>Good to know</dt><dd>${l.x}</dd></dl></div>`).join('');
 const ZONES={V3R:'Guildford',V3T:'Guildford',V4N:'Fleetwood',V3S:'Fleetwood',V4P:'Fleetwood',V3W:'Newton',V3X:'Newton',V4A:'Newton',V3V:'Newton',V4L:'Newton'};
@@ -1077,7 +1077,7 @@ if(matchMedia('(hover:hover) and (pointer:fine)').matches&&!reduce){
 /* ---------- opening hours ---------- */
 {
 const DAYS=['Sunday','Monday','Tuesday','Wednesday','Thursday','Friday','Saturday'];
-const HRS=[[12,21],[11,22],[11,22],[11,22],[11,22],[11,24],[11,24]];
+const HRS=[[8,21],[8,22],[8,22],[8,22],[8,22],[8,24],[8,24]];
 const t12=h=>h===24||h===0?'midnight':h===12?'12 pm':h>12?(h-12)+' pm':h+' am';
 const now=()=>{const p={};new Intl.DateTimeFormat('en-US',{timeZone:'America/Vancouver',weekday:'short',hour:'numeric',minute:'numeric',hour12:false}).formatToParts(new Date()).forEach(x=>p[x.type]=x.value);return{d:['Sun','Mon','Tue','Wed','Thu','Fri','Sat'].indexOf(p.weekday),m:(+p.hour%24)*60+ +p.minute}};
 $('#htab').innerHTML=DAYS.map((d,i)=>'<tr data-d="'+i+'"><td>'+d+'</td><td><span class="lbl">Opens</span>'+t12(HRS[i][0])+'</td><td><span class="lbl">Closes</span>'+t12(HRS[i][1])+'</td></tr>').join('');
