@@ -448,7 +448,7 @@ footer .small{color:#b5a59c;margin-top:24px;padding-top:16px;border-top:1px soli
 .cglow{position:fixed;left:0;top:0;width:560px;height:560px;margin:-280px 0 0 -280px;border-radius:50%;pointer-events:none;z-index:15;background:radial-gradient(circle,rgba(255,138,48,.2),rgba(255,138,48,0) 65%);mix-blend-mode:screen;opacity:0;transition:opacity .5s;will-change:transform}
 .cglow.on{opacity:1}
 /* dough to door: pinned scroll story */
-.spin{position:relative;height:420vh;background:#0f0805;color:#f6eee8}
+.spin{position:relative;height:300vh;background:#0f0805;color:#f6eee8}
 .spst{position:sticky;top:0;height:100vh;height:100svh;overflow:hidden;display:grid;place-items:center}
 .spbg{position:absolute;inset:0;background:radial-gradient(50% 60% at 28% 52%,rgba(200,38,27,.28),transparent 70%),radial-gradient(40% 50% at 85% 20%,rgba(242,178,58,.10),transparent 70%)}
 .spwrap{position:relative;width:min(1240px,100%);padding:70px max(5vw,16px) 20px;display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:clamp(24px,5vw,80px);align-items:center}
@@ -610,7 +610,7 @@ footer .small{color:#b5a59c;margin-top:24px;padding-top:16px;border-top:1px soli
 <div class="wx" id="wx" hidden role="region" aria-label="Surrey weather right now"><div class="wxi"><svg class="wic" id="wic" viewBox="0 0 30 30" aria-hidden="true"></svg><p id="wxt"></p><button class="wxc" id="wxc" aria-label="Hide the weather note">×</button></div></div>
 <nav><div class="nav">
   <a class="logo" href="#top"><span class="lg" data-emblem></span><span class="wm">Crust &amp; Co.<small>Wood-fired pizzeria · Surrey</small></span></a>
-  <div class="links"><a href="#menu">Menu</a><a href="#reel">Videos</a><a href="#build">Build your own</a><a href="#deals">Deals</a><a href="#party">Party planner</a><a href="#reviews">Reviews</a><a href="#locations">Locations</a><a href="#catering">Catering</a></div>
+  <div class="links"><a href="#menu">Menu</a><a href="#reel">Videos</a><a href="#build">Build your own</a><a href="#deals">Deals</a><a href="#reviews">Reviews</a><a href="#locations">Locations</a><a href="#catering">Catering</a></div>
   <button class="cartbtn" id="openCart" aria-label="Open cart">Cart<b id="count">0</b></button>
 </div></nav>
 
@@ -644,21 +644,7 @@ footer .small{color:#b5a59c;margin-top:24px;padding-top:16px;border-top:1px soli
   <div class="si"><svg viewBox="0 0 48 48" aria-hidden="true"><path d="M24 40V14M24 18c-4-1-6-4-6-8 4 1 6 4 6 8zM24 18c4-1 6-4 6-8-4 1-6 4-6 8zM24 26c-4-1-6-4-6-8 4 1 6 4 6 8zM24 26c4-1 6-4 6-8-4 1-6 4-6 8z"/><path d="M10 10l28 28"/></svg><div><strong>Gluten-free crust</strong><span>On any pizza for $4</span></div></div>
 </div></section>
 
-<section class="band" id="popular"><div class="wrap">
-  <div class="head"><h2>Most ordered this week</h2><p>Straight from our ovens. Tap a pizza to add a 14" to your order.</p></div>
-  <div class="feat" id="feat"></div>
-</div></section>
 
-<section class="band farm" id="farm"><div class="wrap">
-  <div class="head"><h2>From farm to fire</h2><p>Four ingredients do most of the work. We buy them carefully and handle them as little as possible.</p></div>
-  <div class="ings">
-    <article class="ing"><img src="media/p/tomato.jpg" alt="Ripe plum tomatoes"><div><b>Plum tomatoes</b><span>Crushed by hand every morning, seasoned with sea salt and nothing else.</span></div></article>
-    <article class="ing"><img src="media/p/basil.jpg" alt="Fresh basil leaves in a bowl"><div><b>Fresh basil</b><span>Torn, never chopped, and added the second the pizza leaves the oven.</span></div></article>
-    <article class="ing"><img src="media/p/grate.jpg" alt="Cheese being grated over a pizza"><div><b>Fraser Valley dairy</b><span>Fior di latte and aged grana from farms an hour up the valley.</span></div></article>
-    <article class="ing"><img src="media/p/flour.jpg" alt="Hands dusted with flour over a board"><div><b>Double-zero flour</b><span>Mixed with cold water and rested for 48 hours for a light, blistered crust.</span></div></article>
-  </div>
-</div></section>
-<div class="marq" aria-hidden="true"><div class="mq" id="mq"></div></div>
 
 <section class="spin" id="journey" aria-label="How your pizza is made"><div class="spst">
   <div class="spbg" aria-hidden="true"></div>
@@ -751,20 +737,6 @@ footer .small{color:#b5a59c;margin-top:24px;padding-top:16px;border-top:1px soli
 </div></section>
 
 
-<section class="band oven" id="story"><div class="wrap vgrid">
-  <div class="vbox">
-    <video id="vid" src="media/v/brick.mp4" poster="media/p/flour.jpg" autoplay muted loop playsinline aria-label="A pizzaiolo sliding a calzone into a brick oven on a wooden peel"></video>
-  </div>
-  <div>
-    <h2>Fired with BC alder and maple</h2>
-    <p style="margin-top:14px">Our ovens burn local hardwood all day. The floor sits at 450°C, so the crust puffs and chars in about 90 seconds while the middle stays soft. Every dough ball is mixed in the morning and rests for two days before it meets the fire.</p>
-    <div class="steps">
-      <div><strong>1</strong><span>Mix and rest the dough 48 hours</span></div>
-      <div><strong>2</strong><span>Stretch by hand, never rolled</span></div>
-      <div><strong>3</strong><span>Bake 90 seconds on the stone</span></div>
-    </div>
-  </div>
-</div></section>
 
 <section class="band reel" id="reel"><div class="wrap">
   <div class="head"><h2>Watch the kitchen</h2><p>Tap any clip to watch it full screen.</p></div>
@@ -779,10 +751,6 @@ footer .small{color:#b5a59c;margin-top:24px;padding-top:16px;border-top:1px soli
 <div class="lbx" id="lbx" role="dialog" aria-label="Video player" hidden><video id="lbv" controls loop playsinline muted></video><button class="x lbc" id="lbc" aria-label="Close video">×</button></div>
 
 
-<section class="band" id="gallery"><div class="wrap">
-  <div class="head"><h2>From our kitchens</h2><div class="row"><button class="x gbtn" id="gprev" aria-label="Previous photo">‹</button><button class="x gbtn" id="gnext" aria-label="Next photo">›</button></div></div>
-  <div class="gal" id="gal" tabindex="0" aria-label="Photo gallery"><figure><img src="media/trio.jpg" alt="Three pizzas by the fire" decoding="async"><figcaption>Three pizzas by the fire</figcaption></figure><figure><img src="media/topview.jpg" alt="Calzone, veggie and four cheese" decoding="async"><figcaption>Calzone, veggie and four cheese</figcaption></figure><figure><img src="media/slices.jpg" alt="A slice of everything" decoding="async"><figcaption>A slice of everything</figcaption></figure><figure><img src="media/tray.jpg" alt="Family tray night" decoding="async"><figcaption>Family tray night</figcaption></figure><figure><img src="media/box.jpg" alt="Ready for delivery" decoding="async"><figcaption>Ready for delivery</figcaption></figure><figure><img src="media/hero.jpg" alt="The oven at full heat" decoding="async"><figcaption>The oven at full heat</figcaption></figure></div>
-</div></section>
 
 <section class="band" id="deals"><div class="wrap">
   <div class="head"><h2>This week's deals</h2><p>Deals apply automatically at checkout. Not combinable with other offers.</p></div>
@@ -793,41 +761,8 @@ footer .small{color:#b5a59c;margin-top:24px;padding-top:16px;border-top:1px soli
   </div>
 </div></section>
 
-<section class="band party" id="party"><div class="wrap">
-  <div class="head"><h2>Feeding a crowd?</h2><p>Tell us who's coming and we'll work out exactly how many pizzas to order, so nobody goes hungry and nothing goes to waste.</p></div>
-  <div class="pgrid">
-    <div class="pform">
-      <label for="pg">Guests <output id="pgo">20</output></label>
-      <input type="range" id="pg" min="2" max="80" value="20">
-      <span class="lbl">Appetite</span>
-      <div class="seg" id="papp" role="group" aria-label="Appetite"><button data-a="2">Light · 2 slices</button><button data-a="3" aria-pressed="true">Regular · 3</button><button data-a="4">Hungry · 4</button></div>
-      <label for="pv">Vegetarian guests <output id="pvo">30%</output></label>
-      <input type="range" id="pv" min="0" max="100" step="5" value="30">
-    </div>
-    <div class="pout">
-      <p class="prec" id="prec"></p>
-      <div class="pies" id="pies" aria-hidden="true"></div>
-      <div class="pnums" id="pnums"></div>
-      <button class="btn b-red" id="padd">Add party order to cart</button>
-    </div>
-  </div>
-</div></section>
 
 
-<section class="people" id="people">
-  <img class="pbg px" src="media/p/friends.jpg" alt="Friends sharing pizza from open boxes" data-px=".18">
-  <div class="band pin"><div class="wrap pgrid2">
-    <div>
-      <h2>Pizza is better shared</h2>
-      <p>Birthdays in Fleetwood, late shifts in Newton, Friday nights in Guildford. We make the pizza; you bring the people.</p>
-      <div class="hcta"><a class="btn b-gold" href="#party">Plan a party</a><a class="btn b-line" href="#catering">Book catering</a></div>
-    </div>
-    <div class="frames">
-      <img class="fr f1 px" src="media/p/oil.jpg" alt="Chef finishing a pizza with olive oil" data-px="-.08">
-      <img class="fr f2 px" src="media/p/peel.jpg" alt="Chef holding a pizza on a peel" data-px=".1">
-    </div>
-  </div></div>
-</section>
 
 
 <section class="band rev" id="reviews"><div class="wrap">
@@ -1210,26 +1145,8 @@ $('#cform').addEventListener('submit',e=>{e.preventDefault();const o=$('#cout');
    .then(()=>{done();$('#cform').reset()})
    .catch(err=>{console.error(err);o.className='out no';o.textContent='Sorry, that did not send. Please try again or call us.'})
    .finally(()=>{btn.disabled=false})});
-/* ---------- featured photos ---------- */
-const FEAT=[
- {n:'Margherita',img:'margherita',d:'Tomato, mozzarella, basil',p:21},
- {n:'Veggie Garden',img:'veggie',d:'Peppers, mushrooms, olives',p:24},
- {n:'Funghi Bianca',img:'box',d:'Garlic cream, mushrooms',p:26},
- {n:'Meat Feast',img:'pepperoni',d:'Ham, beef, bacon, onion',p:27}
-];
-$('#feat').innerHTML=FEAT.map((f,i)=>`<button class="fcard" data-f="${i}" aria-label="Add ${f.n} 14 inch, ${money(f.p)}"><img src="media/${f.img}.jpg" alt=""><div class="fi"><h3>${f.n}</h3><span>${f.d}<i class="plus">+</i></span><span><b>${money(f.p)}</b></span></div></button>`).join('');
-$('#feat').addEventListener('click',e=>{const b=e.target.closest('[data-f]');if(b){const f=FEAT[+b.dataset.f];add({n:f.n,o:'14"',p:f.p})}});
 /* ---------- image retry ---------- */
 addEventListener('error',e=>{const el=e.target;if(!(el instanceof HTMLImageElement))return;const n=+(el.dataset.retry||0);if(n>=3)return;el.dataset.retry=n+1;const src=el.getAttribute('src');setTimeout(()=>{el.removeAttribute('src');requestAnimationFrame(()=>el.setAttribute('src',src))},700*(n+1))},true);
-/* ---------- gallery ---------- */
-const GAL=[['trio','Three pizzas by the fire'],['topview','Calzone, veggie and four cheese'],['slices','A slice of everything'],['tray','Family tray night'],['box','Ready for delivery'],['hero','The oven at full heat']];
-const gal=$('#gal');
-const gstep=d=>{const w=gal.firstElementChild.getBoundingClientRect().width+16;gal.scrollBy({left:d*w,behavior:'smooth'})};
-$('#gprev').onclick=()=>gstep(-1);$('#gnext').onclick=()=>gstep(1);
-gal.addEventListener('keydown',e=>{if(e.key==='ArrowRight'){e.preventDefault();gstep(1)}if(e.key==='ArrowLeft'){e.preventDefault();gstep(-1)}});
-/* ---------- video ---------- */
-const vid=$('#vid');
-if(matchMedia('(prefers-reduced-motion: reduce)').matches){vid.removeAttribute('autoplay');vid.pause()}
 /* ---------- count-up ---------- */
 const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
 const countIO=new IntersectionObserver(es=>es.forEach(en=>{if(!en.isIntersecting||reduce)return;const el=en.target,to=+el.dataset.count,t0=performance.now();countIO.unobserve(el);
@@ -1293,21 +1210,6 @@ drawW();setInterval(drawW,8000);
       cx.fillStyle=g;cx.beginPath();cx.arc(p.x,p.y,p.r*4,0,6.28);cx.fill()}
     requestAnimationFrame(tick)}
 }
-/* ---------- party planner ---------- */
-let app=3;
-function plan(){
-  const g=+$('#pg').value,vs=+$('#pv').value/100;$('#pgo').textContent=g;$('#pvo').textContent=Math.round(vs*100)+'%';
-  const S=g*app;let l=Math.floor(S/12),m=0;const r=S-l*12;if(r>0){if(r<=8)m=1;else l++}
-  const n=l+m,veg=vs>0?Math.max(1,Math.round(n*vs)):0,cost=l*33+m*24,left=l*12+m*8-S;
-  $('#prec').innerHTML=`<b>${l?l+' × 18"':''}${l&&m?' + ':''}${m?m+' × 14"':''}</b> for ${g} guests`;
-  $('#pies').innerHTML=Array.from({length:n},(_,i)=>`<i class="${i<l?'big':''}" style="background-image:url(media/${i>=n-veg?'veggie':'logo'}.jpg);animation-delay:${i*40}ms" title="${i>=n-veg?'Vegetarian':'Meat'}"></i>`).join('');
-  $('#pnums').innerHTML=`<div><strong>${S}</strong><span>slices needed</span></div><div><strong>${veg}</strong><span>vegetarian pizzas</span></div><div><strong>${left}</strong><span>spare slices</span></div><div><strong>${money(cost)}</strong><span>approx. before tax</span></div>`;
-  plan.v={l,m,veg,cost,g};
-}
-$('#pg').oninput=plan;$('#pv').oninput=plan;
-$('#papp').addEventListener('click',e=>{const b=e.target.closest('[data-a]');if(!b)return;app=+b.dataset.a;$('#papp').querySelectorAll('button').forEach(x=>x.setAttribute('aria-pressed',x===b));plan()});
-plan();
-$('#padd').onclick=()=>{const v=plan.v;add({n:`Party order for ${v.g}`,o:`${v.l?v.l+' × 18"':''}${v.l&&v.m?', ':''}${v.m?v.m+' × 14"':''}, ${v.veg} vegetarian`,p:v.cost})};
 /* ---------- emblem logo ---------- */
 const emblem=(id,big)=>`<svg class="emb" viewBox="0 0 100 100" aria-hidden="true"><defs>
 <path id="${id}c" d="M50,50 m-38.5,0 a38.5,38.5 0 1,1 77,0 a38.5,38.5 0 1,1 -77,0"/>
@@ -1326,9 +1228,6 @@ document.querySelectorAll('[data-emblem]').forEach((el,i)=>{el.innerHTML=emblem(
 {const sp=$('#splash');let gone=false;const go=()=>{if(gone||!sp)return;gone=true;sp.classList.add('out');setTimeout(()=>sp.remove(),700)};if(document.readyState==='complete')setTimeout(go,900);else{addEventListener('load',()=>setTimeout(go,700));setTimeout(go,2600)}}
 /* ---------- headline words ---------- */
 {const h=$('.hero h1');if(h&&!reduce){h.innerHTML=h.textContent.split(' ').map((w,i,a)=>`<span class="w${i===a.length-1?' gl':''}" style="animation-delay:${.25+i*.09}s${i===a.length-1?','+(.25+i*.09+1.2)+'s':''}">${w}</span>`).join(' ')}}
-/* ---------- marquee ---------- */
-{const im=['media/margherita.jpg','media/m/butter.jpg','media/veggie.jpg','media/m/fire.jpg','media/box.jpg','media/m/paneer.jpg','media/p/cheese.jpg','media/m/hawaiian.jpg','media/m/bbq.jpg','media/logo.jpg'];
- $('#mq').innerHTML=[...im,...im].map(s=>`<img src="${s}" alt="">`).join('')}
 /* ---------- video reel ---------- */
 {const vcs=document.querySelectorAll('.vc');const fine=matchMedia('(hover:hover)').matches;
  const vIO=new IntersectionObserver(es=>es.forEach(en=>{const v=en.target.querySelector('video');if(en.isIntersecting&&!reduce){v.play().catch(()=>{});en.target.classList.add('play')}else if(!en.isIntersecting){v.pause();en.target.classList.remove('play')}}),{threshold:.5});
