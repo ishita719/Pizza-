@@ -601,6 +601,23 @@ footer .small{color:#b5a59c;margin-top:24px;padding-top:16px;border-top:1px soli
 @media(max-width:900px){.smg{grid-template-columns:minmax(0,1fr)}}
 @media(max-width:600px){.dcount .dg{font-size:46px}.dcount small{font-size:13px;margin:0 6px 6px 1px}.hood text{font-size:17px}.kpin text{font-size:13px}.hfav{grid-template-columns:90px minmax(0,1fr)}.hfav img{width:90px;height:90px}.htop div{grid-template-columns:100px minmax(0,1fr) 40px}}
 @media(prefers-reduced-motion:reduce){.bub,.dbreath,.dbar i::after,.wave,.route,.kpin.on .pr,.wic *{animation:none!important}}
+/* ===== phone bottom menu bar ===== */
+.mbar{display:none}
+@media(max-width:760px){
+ body{padding-bottom:calc(64px + env(safe-area-inset-bottom))}
+ .mbar{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));position:fixed;left:0;right:0;top:auto;bottom:0;z-index:40;background:rgba(34,26,23,.94);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);border-top:1px solid rgba(242,178,58,.25);padding:6px 4px calc(6px + env(safe-area-inset-bottom));box-shadow:0 -8px 24px rgba(0,0,0,.25);transform:translateY(110%);transition:transform .35s cubic-bezier(.2,.8,.3,1)}
+ .mbar.on{transform:none}
+ .mbar a,.mbar button{position:relative;display:flex;flex-direction:column;align-items:center;gap:3px;padding:6px 0;border:0;background:none;color:#cbb9ae;font:600 11.5px "DM Sans",system-ui,sans-serif;text-decoration:none;cursor:pointer;border-radius:12px;transition:color .2s}
+ .mbar svg{width:23px;height:23px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linejoin:round;stroke-linecap:round;transition:transform .3s cubic-bezier(.2,.9,.3,1.4)}
+ .mbar a.on{color:#f2b23a}.mbar a.on svg{transform:translateY(-2px) scale(1.12)}
+ .mbar a.on::after{content:"";position:absolute;top:-6px;left:30%;right:30%;height:3px;border-radius:0 0 3px 3px;background:#f2b23a}
+ .mbar button{color:#fff}
+ .mbar b{position:absolute;top:1px;left:calc(50% + 6px);min-width:18px;height:18px;padding:0 5px;border-radius:99px;background:#f2b23a;color:#2a1a08;font-size:11px;line-height:18px;text-align:center}
+ .mbar b.bump{animation:bump .4s}
+ .totop{bottom:calc(80px + env(safe-area-inset-bottom))}
+ .toast{bottom:calc(84px + env(safe-area-inset-bottom))}
+}
+@media(prefers-reduced-motion:reduce){.mbar{transition:none}}
 </style>
 </head>
 <body>
@@ -645,6 +662,12 @@ footer .small{color:#b5a59c;margin-top:24px;padding-top:16px;border-top:1px soli
 </div></section>
 
 
+
+<section class="band" id="menu"><div class="wrap">
+  <div class="head"><h2>The menu</h2><p>All pizzas come in 10" or 14". Gluten-free crust available for $4. Halal chicken at every location.</p></div>
+  <div class="tabs" id="tabs" role="group" aria-label="Menu categories"></div>
+  <div class="grid" id="grid"></div>
+</div></section>
 
 <section class="spin" id="journey" aria-label="How your pizza is made"><div class="spst">
   <div class="spbg" aria-hidden="true"></div>
@@ -702,11 +725,6 @@ footer .small{color:#b5a59c;margin-top:24px;padding-top:16px;border-top:1px soli
     <p class="dmeta" id="dmeta"></p>
     <div class="batches" id="batches"></div>
   </div>
-</div></section>
-<section class="band" id="menu"><div class="wrap">
-  <div class="head"><h2>The menu</h2><p>All pizzas come in 10" or 14". Gluten-free crust available for $4. Halal chicken at every location.</p></div>
-  <div class="tabs" id="tabs" role="group" aria-label="Menu categories"></div>
-  <div class="grid" id="grid"></div>
 </div></section>
 
 <div class="bigmq" aria-hidden="true"><div class="bmt" id="bmt"><span>Hand-stretched</span><i>✦</i><span class="o">Wood-fired</span><i>✦</i><span>Made in Surrey</span><i>✦</i><span class="o">450°C</span><i>✦</i><span>Halal &amp; veggie</span><i>✦</i><span class="o">Fresh basil</span><i>✦</i></div></div>
@@ -881,6 +899,13 @@ footer .small{color:#b5a59c;margin-top:24px;padding-top:16px;border-top:1px soli
     <p class="out" id="cko" aria-live="polite"></p>
   </div>
 </aside>
+<nav class="mbar" id="mbar" aria-label="Quick links">
+  <a href="#menu" data-s="menu"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3 2 20h20z"/><circle cx="10" cy="14" r="1.3"/><circle cx="14" cy="11" r="1.3"/><circle cx="13" cy="16.5" r="1.3"/></svg><span>Menu</span></a>
+  <a href="#build" data-s="build"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="5"/></svg><span>Build</span></a>
+  <a href="#deals" data-s="deals"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 12V4h8l10 10-8 8z"/><circle cx="7.5" cy="8.5" r="1.4"/></svg><span>Deals</span></a>
+  <a href="#locations" data-s="locations"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 22s7-7.2 7-12.5a7 7 0 0 0-14 0C5 14.8 12 22 12 22z"/><circle cx="12" cy="9.5" r="2.5"/></svg><span>Find us</span></a>
+  <button type="button" id="mcart" aria-label="Open cart"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 4h2l2.4 11h10.2L20 7H6.2"/><circle cx="9" cy="19.5" r="1.5"/><circle cx="17" cy="19.5" r="1.5"/></svg><span>Cart</span><b id="mcount">0</b></button>
+</nav>
 <div class="toast" id="toast" role="status"></div>
 
 <script>
@@ -1397,6 +1422,15 @@ function flyCart(cb){const bump=()=>{cb.classList.remove('bump');void cb.offsetW
  pick(2);
  let vis=false;new IntersectionObserver(es=>{vis=es[0].isIntersecting;cancelAnimationFrame(raf);if(vis&&!reduce){t0=performance.now();raf=requestAnimationFrame(run)}else{const L=route.getTotalLength(),pt=route.getPointAtLength(L);sc.setAttribute('transform','translate('+pt.x+' '+pt.y+')')}}).observe(svg);
  if(!reduce)setInterval(()=>{if(auto&&vis&&!document.hidden)pick((sel+1)%H.length)},4500)}}
+/* ---------- phone bottom menu bar ---------- */
+{const mb=$('#mbar');if(mb){
+ mb.classList.add('on');
+ $('#mcart').onclick=()=>$('#openCart').click();
+ const src=$('#count'),dst=$('#mcount');const sync=()=>{if(dst.textContent!==src.textContent){dst.textContent=src.textContent;dst.classList.remove('bump');void dst.offsetWidth;dst.classList.add('bump')}};
+ dst.textContent=src.textContent;new MutationObserver(sync).observe(src,{childList:true,characterData:true,subtree:true});
+ const links=[...mb.querySelectorAll('a[data-s]')],secs=links.map(a=>document.getElementById(a.dataset.s));
+ const mark=()=>{let cur=null;secs.forEach((sc,k)=>{if(sc&&sc.getBoundingClientRect().top<innerHeight*.45)cur=k});links.forEach((a,k)=>a.classList.toggle('on',k===cur&&secs[k].getBoundingClientRect().bottom>innerHeight*.2))};
+ let tk=false;addEventListener('scroll',()=>{if(!tk){tk=true;requestAnimationFrame(()=>{tk=false;mark()})}},{passive:true});mark();}}
 /* ---------- toast ---------- */
 let tt;function toast(m){const t=$('#toast');t.textContent=m;t.classList.add('on');clearTimeout(tt);tt=setTimeout(()=>t.classList.remove('on'),1600)}
 }
