@@ -503,12 +503,111 @@ footer .small{color:#b5a59c;margin-top:24px;padding-top:16px;border-top:1px soli
 /* giant footer wordmark that fills as you reach the bottom */
 .fbig{font-family:"DM Serif Display",Georgia,serif;font-size:clamp(60px,15.5vw,230px);line-height:.95;letter-spacing:-.02em;white-space:nowrap;margin-top:34px;color:transparent;-webkit-text-stroke:1px rgba(242,178,58,.45);background:linear-gradient(90deg,#c8261b,#ff7a2f 45%,#f2b23a) no-repeat;background-size:var(--fill,0%) 100%;-webkit-background-clip:text;background-clip:text;user-select:none;overflow:hidden}
 @media(prefers-reduced-motion:reduce){.deal::before,.deal .big,.grid>.card{animation:none}.fbig{--fill:100%}}
+/* ===== unique: pizza weather bar ===== */
+.wx{position:relative;z-index:21;background:linear-gradient(90deg,#2a1a12,#3a2217 50%,#2a1a12);color:#f6eee8;font-size:14.5px}
+.wx[hidden]{display:none}
+.wxi{max-width:1240px;margin:0 auto;padding:8px max(5vw,16px);display:flex;align-items:center;gap:12px}
+.wxi p{flex:1}.wxi a{color:#f2b23a;font-weight:700;margin-left:6px;white-space:nowrap}
+.wxc{background:none;border:0;color:#bfaea4;font-size:20px;line-height:1;cursor:pointer;padding:4px 6px}
+.wic{width:30px;height:30px;flex:none;overflow:visible}
+.wic .ray{transform-origin:15px 15px;animation:spin 12s linear infinite}
+.wic .drop{animation:wdrop 1s linear infinite}.wic .drop:nth-of-type(2){animation-delay:-.33s}.wic .drop:nth-of-type(3){animation-delay:-.66s}
+.wic .flake{animation:wflake 2.4s linear infinite}.wic .flake:nth-of-type(2){animation-delay:-.8s}.wic .flake:nth-of-type(3){animation-delay:-1.6s}
+.wic .cl{animation:wdrift 4s ease-in-out infinite alternate}
+@keyframes wdrop{from{transform:translateY(-4px);opacity:0}30%{opacity:1}to{transform:translateY(9px);opacity:0}}
+@keyframes wflake{from{transform:translate(0,-4px);opacity:0}30%{opacity:1}to{transform:translate(2px,9px);opacity:0}}
+@keyframes wdrift{to{transform:translateX(3px)}}
+@media(max-width:600px){.wx{font-size:13px}.wxi{gap:8px}}
+/* ===== unique: the dough clock ===== */
+.dclock{background:var(--soft);overflow:hidden}
+.dcg{display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr);gap:clamp(24px,5vw,70px);align-items:center}
+.jarw{position:relative;max-width:330px;width:100%;justify-self:center}
+.jarw svg{width:100%;display:block;overflow:visible}
+.dough{transition:transform 2s cubic-bezier(.2,.8,.3,1);transform-origin:130px 300px}
+.dbreath{animation:dbreath 4.5s ease-in-out infinite;transform-origin:130px 300px}
+@keyframes dbreath{50%{transform:scaleY(1.025)}}
+.bub{animation:bub var(--t,5s) ease-in infinite;animation-delay:var(--dl,0s);transform-box:fill-box;transform-origin:center}
+@keyframes bub{0%{transform:translateY(0) scale(.4);opacity:0}20%{opacity:.9}100%{transform:translateY(-70px) scale(1.15);opacity:0}}
+.jlabel{position:absolute;left:50%;top:62%;transform:translate(-50%,-50%) rotate(-3deg);background:#fffaf2;color:#3a2a24;border:1px solid #e4d3c3;border-radius:6px;padding:8px 12px;font-size:12.5px;line-height:1.35;text-align:center;box-shadow:0 6px 14px rgba(60,20,10,.12);white-space:nowrap}
+.jlabel b{display:block;font-family:"DM Serif Display",Georgia,serif;font-size:19px;font-weight:400}
+.dck{display:inline-block;font-size:13px;letter-spacing:.16em;text-transform:uppercase;color:var(--red);font-weight:700}
+.dclock h2{margin-top:8px}
+.dcount{display:flex;align-items:flex-end;gap:6px;margin:18px 0 6px;font-family:"DM Serif Display",Georgia,serif;font-variant-numeric:tabular-nums;line-height:1}
+.dcount .u{display:flex;align-items:flex-end;gap:2px}
+.dcount .dg{display:inline-block;width:.62em;text-align:center;font-size:clamp(54px,8vw,96px);color:var(--red);overflow:hidden;height:1em}
+.dcount .dg i{display:block;font-style:normal}
+.dcount .dg.fl i{animation:dflip .45s cubic-bezier(.2,.9,.3,1)}
+@keyframes dflip{from{transform:translateY(-70%);opacity:0}}
+.dcount small{font-family:"DM Sans",system-ui,sans-serif;font-size:15px;color:var(--mute);margin:0 10px 12px 2px}
+.dbar{position:relative;height:12px;border-radius:99px;background:light-dark(#efe0d6,#33261f);margin-top:18px;overflow:hidden}
+.dbar i{position:absolute;inset:0 auto 0 0;width:0;border-radius:inherit;background:linear-gradient(90deg,#f2b23a,#ff7a2f,#c8261b);transition:width 1.5s cubic-bezier(.2,.8,.3,1)}
+.dbar i::after{content:"";position:absolute;inset:0;background:repeating-linear-gradient(115deg,rgba(255,255,255,.25) 0 10px,transparent 10px 20px);animation:dstripe 1.2s linear infinite}
+@keyframes dstripe{to{background-position:22px 0}}
+.dticks{display:flex;justify-content:space-between;font-size:12.5px;color:var(--mute);margin-top:6px}
+.dmeta{margin-top:10px;font-size:15.5px}
+.batches{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin-top:22px}
+.bt{background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:14px 16px;font-size:14px;transition:transform .3s}
+.bt:hover{transform:translateY(-3px)}
+.bt b{display:block;font-size:15px}.bt span{color:var(--mute)}
+.bt .bst{position:static;display:inline-flex;align-items:center;gap:6px;font-size:11.5px;letter-spacing:.08em;text-transform:uppercase;font-weight:700;margin-bottom:6px}
+.bt .bst::before{content:"";width:8px;height:8px;border-radius:50%;background:currentColor}
+.bt.bov .bst{color:var(--red)}.bt.brs .bst{color:#d68a12}.bt.bnw .bst{color:var(--basil)}
+.bt.brs{border-color:#f2b23a;box-shadow:0 0 0 3px rgba(242,178,58,.18)}
+@media(max-width:820px){.dcg{grid-template-columns:minmax(0,1fr)}.jarw{max-width:230px}.batches{grid-template-columns:minmax(0,1fr)}}
+/* ===== unique: what Surrey orders map ===== */
+.smap{background:light-dark(#fffaf4,#1a1310)}
+.smg{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);gap:clamp(20px,4vw,48px);align-items:center}
+.mapw{position:relative;border-radius:24px;background:light-dark(#f4ebe2,#241a15);padding:10px;box-shadow:inset 0 0 0 1px var(--line)}
+.mapw svg{width:100%;display:block}
+.water{fill:light-dark(#cfe3ea,#1f3640)}
+.wave{fill:none;stroke:light-dark(#b2d0da,#2b4a56);stroke-width:2;stroke-linecap:round;stroke-dasharray:14 10;animation:wv 6s linear infinite}
+@keyframes wv{to{stroke-dashoffset:-96}}
+.hood{cursor:pointer;outline:none}
+.hood path{fill:light-dark(#fff,#2d211b);stroke:light-dark(#d9c4b4,#4a372d);stroke-width:2.5;stroke-linejoin:round;transition:fill .35s,transform .35s;transform-box:fill-box;transform-origin:center}
+.hood:hover path{fill:light-dark(#fde9c4,#4a3420)}
+.hood.on path{fill:var(--red);stroke:#8f1a12;transform:scale(1.03)}
+.hood:focus-visible path{stroke:#f2b23a;stroke-width:4}
+.hood text{font:700 13px "DM Sans",system-ui,sans-serif;fill:light-dark(#4a3a33,#e9dcd4);pointer-events:none;text-anchor:middle;transition:fill .3s}
+.hood.on text{fill:#fff}
+.kpin circle{fill:#221a17;stroke:#f2b23a;stroke-width:3}
+.kpin text{paint-order:stroke;stroke:light-dark(#fff,#221a17);stroke-width:3px;font:700 10.5px "DM Sans",system-ui,sans-serif;fill:light-dark(#221a17,#f6eee8);text-anchor:middle}
+.kpin .pr{fill:none;stroke:#f2b23a;stroke-width:2;opacity:0}
+.kpin.on .pr{animation:kpr 1.6s ease-out infinite}
+@keyframes kpr{from{r:9;opacity:.9}to{r:26;opacity:0}}
+.route{fill:none;stroke:#f2b23a;stroke-width:3.5;stroke-linecap:round;stroke-dasharray:2 9;animation:rt 1s linear infinite}
+@keyframes rt{to{stroke-dashoffset:-22}}
+.scoot{filter:drop-shadow(0 3px 4px rgba(0,0,0,.35))}
+.mlabel{font:italic 13px "DM Serif Display",Georgia,serif;fill:light-dark(#5c8796,#7fb0c0)}
+.hpanel{position:relative}
+.hpanel .hk{font-size:13px;letter-spacing:.14em;text-transform:uppercase;color:var(--mute);font-weight:700}
+.hpanel h3{font-size:clamp(36px,4.5vw,52px);margin:4px 0 14px}
+.hfav{display:grid;grid-template-columns:120px minmax(0,1fr);gap:16px;align-items:center;background:var(--panel);border:1px solid var(--line);border-radius:18px;padding:12px}
+.hfav img{width:120px;height:120px;object-fit:cover;border-radius:12px}
+.hfav small{display:block;color:var(--mute);font-size:12.5px;letter-spacing:.06em;text-transform:uppercase;font-weight:700}
+.hfav b{display:block;font-family:"DM Serif Display",Georgia,serif;font-size:26px;font-weight:400;line-height:1.1;margin:2px 0 6px}
+.hfav .btn{min-height:38px;padding:0 14px;font-size:14px}
+.hnote{margin-top:14px;font-size:16px}
+.hdel{display:flex;gap:10px;flex-wrap:wrap;margin-top:12px;font-size:14px}
+.hdel span{background:var(--soft);border-radius:99px;padding:5px 12px}
+.htop{margin-top:16px;display:grid;gap:8px}
+.htop div{display:grid;grid-template-columns:130px minmax(0,1fr) 44px;gap:10px;align-items:center;font-size:14px}
+.htop .tr{height:10px;border-radius:99px;background:var(--soft);overflow:hidden}
+.htop .tr i{display:block;height:100%;width:0;border-radius:inherit;background:linear-gradient(90deg,#c8261b,#f2b23a);transition:width .9s cubic-bezier(.2,.8,.3,1)}
+.htop .tr i.b2{opacity:.75}.htop .tr i.b3{opacity:.5}
+.htop em{font-style:normal;text-align:right;font-variant-numeric:tabular-nums;color:var(--mute)}
+.hswap{animation:hswap .5s cubic-bezier(.2,.9,.3,1)}
+@keyframes hswap{from{opacity:0;transform:translateX(18px)}}
+.mhint{font-size:13.5px;color:var(--mute);margin-top:8px;text-align:center}
+@media(max-width:900px){.smg{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:600px){.dcount .dg{font-size:46px}.dcount small{font-size:13px;margin:0 6px 6px 1px}.hood text{font-size:17px}.kpin text{font-size:13px}.hfav{grid-template-columns:90px minmax(0,1fr)}.hfav img{width:90px;height:90px}.htop div{grid-template-columns:100px minmax(0,1fr) 40px}}
+@media(prefers-reduced-motion:reduce){.bub,.dbreath,.dbar i::after,.wave,.route,.kpin.on .pr,.wic *{animation:none!important}}
 </style>
 </head>
 <body>
 <div class="splash" id="splash" aria-hidden="true"><div><div class="sl" data-emblem></div><p>Crust &amp; Co.</p></div></div>
 <div class="prog" id="prog" aria-hidden="true"></div>
 <button class="totop" id="totop" aria-label="Back to top"><svg viewBox="0 0 52 52" aria-hidden="true"><circle cx="26" cy="26" r="24" fill="none" stroke="rgba(255,255,255,.15)" stroke-width="3"/><circle id="ttr" cx="26" cy="26" r="24" fill="none" stroke="#f2b23a" stroke-width="3" stroke-dasharray="150.8" stroke-dashoffset="150.8" stroke-linecap="round"/></svg><span>↑</span></button>
+<div class="wx" id="wx" hidden role="region" aria-label="Surrey weather right now"><div class="wxi"><svg class="wic" id="wic" viewBox="0 0 30 30" aria-hidden="true"></svg><p id="wxt"></p><button class="wxc" id="wxc" aria-label="Hide the weather note">×</button></div></div>
 <nav><div class="nav">
   <a class="logo" href="#top"><span class="lg" data-emblem></span><span class="wm">Crust &amp; Co.<small>Wood-fired pizzeria · Surrey</small></span></a>
   <div class="links"><a href="#menu">Menu</a><a href="#reel">Videos</a><a href="#build">Build your own</a><a href="#deals">Deals</a><a href="#party">Party planner</a><a href="#reviews">Reviews</a><a href="#locations">Locations</a><a href="#catering">Catering</a></div>
@@ -585,6 +684,39 @@ footer .small{color:#b5a59c;margin-top:24px;padding-top:16px;border-top:1px soli
 </div></section>
 
 
+
+<section class="band dclock" id="dough" aria-labelledby="dch"><div class="wrap dcg">
+  <div class="jarw" aria-hidden="true">
+    <svg viewBox="0 0 260 330">
+      <defs>
+        <clipPath id="jclip"><path d="M62 66h136q16 0 16 16v196q0 26-26 26h-116q-26 0-26-26v-196q0-16 16-16z"/></clipPath>
+        <linearGradient id="dgr" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#f8e3c4"/><stop offset=".45" stop-color="#eccb9c"/><stop offset="1" stop-color="#d6a466"/></linearGradient>
+        <linearGradient id="glass" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#fff" stop-opacity=".55"/><stop offset=".2" stop-color="#fff" stop-opacity=".08"/><stop offset=".8" stop-color="#fff" stop-opacity=".04"/><stop offset="1" stop-color="#fff" stop-opacity=".35"/></linearGradient>
+      </defs>
+      <ellipse cx="130" cy="312" rx="98" ry="10" fill="rgba(60,20,10,.14)"/>
+      <path d="M62 66h136q16 0 16 16v196q0 26-26 26h-116q-26 0-26-26v-196q0-16 16-16z" fill="rgba(255,255,255,.35)"/>
+      <g clip-path="url(#jclip)"><g class="dough" id="dough"><g class="dbreath">
+        <path d="M30 104c20-10 34 6 52-2s30-12 48-4 28 10 46 2 32-6 54 4V320H30z" fill="url(#dgr)"/>
+        <path d="M30 104c20-10 34 6 52-2s30-12 48-4 28 10 46 2 32-6 54 4" fill="none" stroke="#fff" stroke-opacity=".7" stroke-width="3"/>
+        <g fill="#fff8ec" fill-opacity=".8" stroke="#b98a52" stroke-opacity=".55" stroke-width="1.2"><circle class="bub" cx="187" cy="215" r="6.0" style="--t:5.5s;--dl:-3.2s"/><circle class="bub" cx="70" cy="230" r="5.3" style="--t:4.8s;--dl:-4.4s"/><circle class="bub" cx="138" cy="250" r="3.8" style="--t:5.1s;--dl:-1.2s"/><circle class="bub" cx="113" cy="289" r="5.7" style="--t:5.7s;--dl:-2.3s"/><circle class="bub" cx="124" cy="276" r="3.7" style="--t:4.1s;--dl:-3.8s"/><circle class="bub" cx="147" cy="216" r="4.6" style="--t:4.7s;--dl:-6.8s"/><circle class="bub" cx="85" cy="292" r="3.3" style="--t:5.4s;--dl:-5.7s"/><circle class="bub" cx="107" cy="275" r="5.0" style="--t:6.9s;--dl:-1.3s"/><circle class="bub" cx="135" cy="241" r="4.2" style="--t:6.4s;--dl:-7.0s"/><circle class="bub" cx="194" cy="285" r="4.6" style="--t:4.1s;--dl:-5.7s"/><circle class="bub" cx="174" cy="240" r="3.7" style="--t:7.0s;--dl:-3.1s"/><circle class="bub" cx="86" cy="259" r="2.5" style="--t:6.4s;--dl:-6.5s"/><circle class="bub" cx="197" cy="230" r="3.3" style="--t:5.0s;--dl:-3.0s"/><circle class="bub" cx="173" cy="270" r="4.0" style="--t:6.7s;--dl:-4.5s"/><circle class="bub" cx="122" cy="251" r="2.0" style="--t:5.0s;--dl:-2.3s"/><circle class="bub" cx="188" cy="261" r="2.6" style="--t:5.8s;--dl:-5.3s"/></g>
+      </g></g></g>
+      <path d="M62 66h136q16 0 16 16v196q0 26-26 26h-116q-26 0-26-26v-196q0-16 16-16z" fill="url(#glass)" stroke-width="3" style="stroke:#cdb9a8"/>
+      <path d="M74 90v170" stroke="#fff" stroke-opacity=".6" stroke-width="6" stroke-linecap="round"/>
+      <rect x="50" y="36" width="160" height="34" rx="9" fill="#8a5a36"/><rect x="50" y="36" width="160" height="10" rx="5" fill="#a87148"/>
+      <path d="M62 58h136" stroke="#6e4428" stroke-width="2" stroke-dasharray="3 5"/>
+    </svg>
+    <div class="jlabel"><b id="jbatch">Batch 000</b><span id="jmixed">Mixed 8 am</span></div>
+  </div>
+  <div>
+    <span class="dck">The dough clock · live</span>
+    <h2 id="dch">The dough we bake tomorrow has been resting for</h2>
+    <div class="dcount" id="dcount" role="timer" aria-live="off"></div>
+    <div class="dbar" aria-hidden="true"><i id="dbar"></i></div>
+    <div class="dticks" aria-hidden="true"><span>Mixed</span><span>12 h</span><span>24 h</span><span>36 h</span><span>48 h · into the oven</span></div>
+    <p class="dmeta" id="dmeta"></p>
+    <div class="batches" id="batches"></div>
+  </div>
+</div></section>
 <section class="band" id="menu"><div class="wrap">
   <div class="head"><h2>The menu</h2><p>All pizzas come in 10" or 14". Gluten-free crust available for $4. Halal chicken at every location.</p></div>
   <div class="tabs" id="tabs" role="group" aria-label="Menu categories"></div>
@@ -721,6 +853,29 @@ footer .small{color:#b5a59c;margin-top:24px;padding-top:16px;border-top:1px soli
   </form>
 </div></section>
 
+
+<section class="band smap" id="surrey"><div class="wrap">
+  <div class="head"><h2>What Surrey orders</h2><p>Every neighbourhood has a favourite. Tap one on the map to see what it orders most and how long delivery takes from the nearest kitchen.</p></div>
+  <div class="smg">
+    <div>
+      <div class="mapw">
+        <svg viewBox="0 0 600 540" id="smap" role="group" aria-label="Map of Surrey neighbourhoods">
+          <path class="water" d="M0 0H600V40C520 58 430 28 330 36S150 60 0 46Z"/>
+          <path class="wave" d="M30 18C120 26 210 10 300 16S480 24 570 12"/>
+          <text class="mlabel" x="470" y="22">Fraser River</text>
+          <path class="water" d="M0 470C40 480 60 500 70 540H0Z"/>
+          <path class="wave" d="M8 500C20 506 30 512 40 526"/>
+          <text class="mlabel" x="10" y="466">Semiahmoo Bay</text>
+          <defs><filter id="wob" filterUnits="userSpaceOnUse" x="0" y="0" width="600" height="540"><feTurbulence type="fractalNoise" baseFrequency=".018" numOctaves="2" seed="7"/><feDisplacementMap in="SourceGraphic" scale="14" xChannelSelector="R" yChannelSelector="G"/></filter></defs><g id="hoods"></g>
+          <g id="routeg"><path class="route" id="route" d=""/><g class="scoot" id="scoot"><circle r="11" fill="#f2b23a" stroke="#fff" stroke-width="3"/><path d="M-5 -2h10v6h-10z M-6 -3h12" fill="#c8261b" stroke="#c8261b" stroke-width="1"/></g></g>
+          <g id="kpins"></g>
+        </svg>
+      </div>
+      <p class="mhint">Illustrative map, not to scale.</p>
+    </div>
+    <div class="hpanel" id="hpanel" aria-live="polite"></div>
+  </div>
+</div></section>
 <section class="band" id="locations"><div class="wrap">
   <div class="head"><h2>Find us in Surrey</h2><p>Opening times, our temporary address and three kitchens across the city.</p></div>
   <div class="hours">
@@ -1192,7 +1347,7 @@ document.querySelectorAll('[data-emblem]').forEach((el,i)=>{el.innerHTML=emblem(
  tt.onclick=()=>scrollTo({top:0,behavior:reduce?'auto':'smooth'})}
 /* ---------- reveal on scroll ---------- */
 if(!reduce&&'IntersectionObserver' in window){
- const sel='.head,.fcard,.card,.deal,.loc,.hcard,.acard,.rc,.ing,.vc,.si,.steps>div,.feat,.pform,.pout,.rsum,.fb,.vbox,.check,form.f,.frames';
+ const sel='.jarw,.bt,.mapw,.head,.fcard,.card,.deal,.loc,.hcard,.acard,.rc,.ing,.vc,.si,.steps>div,.feat,.pform,.pout,.rsum,.fb,.vbox,.check,form.f,.frames';
  const rvIO=new IntersectionObserver(es=>es.forEach(en=>{if(!en.isIntersecting)return;const el=en.target;rvIO.unobserve(el);el.classList.add('in');setTimeout(()=>el.classList.remove('rv','in'),1900)}),{threshold:.12,rootMargin:'0px 0px -40px 0px'});
  document.querySelectorAll('.head h2').forEach(h=>{if(h.children.length)return;h.innerHTML=h.textContent.split(' ').map((w,i)=>'<span class="hw" style="--i:'+i+'">'+w.replace(/&/g,'&amp;').replace(/</g,'&lt;')+'</span>').join(' ')});
  const tag=()=>document.querySelectorAll(sel).forEach(el=>{if(el.dataset.rvd)return;el.dataset.rvd=1;const r=el.getBoundingClientRect();if(r.top<innerHeight)return;const sib=[...el.parentElement.children].indexOf(el);el.style.setProperty('--d',(Math.min(sib,5)*.08)+'s');el.classList.add('rv');rvIO.observe(el)});
@@ -1267,6 +1422,82 @@ function flyCart(cb){const bump=()=>{cb.classList.remove('bump');void cb.offsetW
   const cols=['#c8261b','#f2b23a','#2e7a34','#ff7a2f','#fff3d6'];for(let i=0;i<14;i++){const p=document.createElement('i');p.className='spark';p.style.background=cols[i%cols.length];document.body.appendChild(p);const a=Math.PI*2*i/14+Math.random()*.3,d=34+Math.random()*30;
    p.animate([{transform:'translate('+tx+'px,'+ty+'px) scale(1)',opacity:1},{transform:'translate('+(tx+Math.cos(a)*d).toFixed(1)+'px,'+(ty+Math.sin(a)*d).toFixed(1)+'px) scale(.2)',opacity:0}],{duration:600+Math.random()*250,easing:'cubic-bezier(.2,.8,.3,1)'}).onfinish=()=>p.remove()}}}
 {const fb=document.querySelector('.fbig');if(fb&&!reduce){let tk=false;const upd=()=>{tk=false;const top=fb.getBoundingClientRect().top+scrollY,end=document.documentElement.scrollHeight-top,k=Math.min(1,Math.max(0,(scrollY+innerHeight-top)/Math.max(1,end)));fb.style.setProperty('--fill',(k*100).toFixed(1)+'%')};addEventListener('scroll',()=>{if(!tk){tk=true;requestAnimationFrame(upd)}},{passive:true});upd()}}
+/* ---------- unique: pizza weather ---------- */
+{const bar=$('#wx');
+ if(bar&&!sessionStorage.getItem('wxHide')&&'fetch' in window){
+  const I={sun:'<g class="ray" stroke="#f2b23a" stroke-width="2" stroke-linecap="round">'+[0,45,90,135,180,225,270,315].map(a=>'<path d="M15 2v4" transform="rotate('+a+' 15 15)"/>').join('')+'</g><circle cx="15" cy="15" r="6" fill="#f2b23a"/>',
+   moon:'<path d="M19 4a10 10 0 1 0 7 15A8 8 0 0 1 19 4z" fill="#f6e6b8"/>',
+   cloud:'<g class="cl"><path d="M9 21h13a5 5 0 0 0 0-10 7 7 0 0 0-13 2 4 4 0 0 0 0 8z" fill="#d9cfc8"/></g>',
+   rain:'<path d="M9 16h13a5 5 0 0 0 0-10 7 7 0 0 0-13 2 4 4 0 0 0 0 8z" fill="#bfb3ab"/><g stroke="#7fb0d8" stroke-width="2" stroke-linecap="round"><path class="drop" d="M10 19v3"/><path class="drop" d="M15 19v3"/><path class="drop" d="M20 19v3"/></g>',
+   snow:'<path d="M9 16h13a5 5 0 0 0 0-10 7 7 0 0 0-13 2 4 4 0 0 0 0 8z" fill="#e4dbd5"/><g fill="#fff"><circle class="flake" cx="10" cy="21" r="1.6"/><circle class="flake" cx="15" cy="21" r="1.6"/><circle class="flake" cx="20" cy="21" r="1.6"/></g>'};
+  fetch('https://api.open-meteo.com/v1/forecast?latitude=49.19&longitude=-122.85&current=temperature_2m,weather_code,is_day&timezone=America%2FVancouver').then(r=>r.ok?r.json():Promise.reject()).then(d=>{
+   const c=d&&d.current;if(!c||typeof c.temperature_2m!=='number')return;const t=Math.round(c.temperature_2m),w=c.weather_code,day=c.is_day===1;let ic,msg;
+   if(w>=71&&w<=77||w===85||w===86){ic='snow';msg=t+'°C and snowing in Surrey. Stay warm inside: we deliver in 30–40 minutes.'}
+   else if(w>=51&&w<=67||w>=80){ic='rain';msg=t+'°C and raining in Surrey right now. Stay dry: we deliver in 30–40 minutes.'}
+   else if(w>=2){ic='cloud';msg=t+'°C and cloudy in Surrey. Brighten it up with a pizza, delivered in 30–40 minutes.'}
+   else if(!day){ic='moon';msg='A clear '+t+'°C night in Surrey. Pizza and a film? Delivery takes 30–40 minutes.'}
+   else if(t>=18){ic='sun';msg='Sunny and '+t+'°C in Surrey. Pizza in the park? Pickup takes about 15 minutes.'}
+   else{ic='sun';msg=t+'°C and clear in Surrey. Warm up by our 450°C oven: pickup takes about 15 minutes.'}
+   $('#wic').innerHTML=I[ic];$('#wxt').innerHTML=msg+' <a href="#menu">Order now</a>';bar.hidden=false}).catch(()=>{});
+  $('#wxc').onclick=()=>{bar.hidden=true;try{sessionStorage.setItem('wxHide','1')}catch(e){}}}}
+/* ---------- unique: the dough clock ---------- */
+{const box=$('#dcount');if(box){
+ const DN=['Sunday','Monday','Tuesday','Wednesday','Thursday','Friday','Saturday'];
+ const vnow=()=>{const p={};new Intl.DateTimeFormat('en-US',{timeZone:'America/Vancouver',year:'numeric',month:'numeric',day:'numeric',weekday:'short',hour:'numeric',minute:'numeric',second:'numeric',hour12:false}).formatToParts(new Date()).forEach(x=>p[x.type]=x.value);
+  return{wd:['Sun','Mon','Tue','Wed','Thu','Fri','Sat'].indexOf(p.weekday),sec:((+p.hour%24)*3600)+ +p.minute*60+ +p.second,dayNo:Math.floor(Date.UTC(+p.year,+p.month-1,+p.day)/864e5)}};
+ box.innerHTML=['h','m','s'].map(u=>'<span class="u"><span class="dg"><i>0</i></span><span class="dg"><i>0</i></span></span><small>'+({h:'hours',m:'min',s:'sec'})[u]+'</small>').join('');
+ const dgs=[...box.querySelectorAll('.dg')],bar=$('#dbar'),dough=$('#dough');let lastP=-1,lastB='';
+ const tick=()=>{const v=vnow(),since8=(v.sec-28800+86400)%86400,newestDay=v.sec>=28800?v.dayNo:v.dayNo-1,age=since8+86400,p=age/172800;
+  const h=Math.floor(age/3600),m=Math.floor(age%3600/60),sc=age%60,str=String(h).padStart(2,'0')+String(m).padStart(2,'0')+String(sc).padStart(2,'0');
+  dgs.forEach((d,i)=>{const i2=d.firstChild;if(i2.textContent!==str[i]){i2.textContent=str[i];if(!reduce){d.classList.remove('fl');void d.offsetWidth;d.classList.add('fl')}}});
+  box.setAttribute('aria-label',h+' hours '+m+' minutes');
+  const pr=Math.round(p*1000)/10;if(pr!==lastP){lastP=pr;bar.style.width=pr+'%';dough.style.transform='scaleY('+(0.42+0.58*p).toFixed(3)+')'}
+  const num=n=>n-19700,wdOf=n=>DN[((n%7)+11)%7];
+  const restDay=newestDay-1,key=restDay+'';
+  if(key!==lastB){lastB=key;const leftH=Math.round((172800-age)/3600);
+   $('#jbatch').textContent='Batch '+num(restDay);$('#jmixed').textContent='Mixed '+wdOf(restDay)+' 8 am';
+   $('#dmeta').innerHTML='<b>'+pr.toFixed(0)+'% proofed.</b> Ready for the oven '+wdOf(restDay+2)+' at 8 am, in about '+leftH+' hours. We never bake dough younger than 48 hours.';
+   $('#batches').innerHTML='<div class="bt bov"><span class="bst">In the oven today</span><b>Batch '+num(restDay-1)+'</b><span>Mixed '+wdOf(restDay-1)+' 8 am, 48 h old</span></div>'+
+    '<div class="bt brs"><span class="bst">Resting · this jar</span><b>Batch '+num(restDay)+'</b><span>Mixed '+wdOf(restDay)+' 8 am</span></div>'+
+    '<div class="bt bnw"><span class="bst">Newest batch</span><b>Batch '+num(newestDay)+'</b><span>Mixed '+wdOf(newestDay)+' 8 am</span></div>'}
+  else{$('#dmeta b').textContent=pr.toFixed(0)+'% proofed.'}};
+ tick();setInterval(tick,1000)}}
+/* ---------- unique: what Surrey orders ---------- */
+{const svg=$('#smap');if(svg){
+ const K={g:{n:'Guildford',x:470,y:148},nw:{n:'Newton',x:214,y:300},f:{n:'Fleetwood',x:352,y:232}};
+ const H=[
+  {id:'cc',n:'City Centre',d:'M48 60L262 50 272 182 56 192Z',c:[158,124],k:'g',fav:'Fraser Fire',time:'25–35 min',note:'The late-night crowd near the SkyTrain asks for extra jalapeños more than anywhere else.',top:[['Fraser Fire',34],['Pepperoni',27],['Chicken wings',18]]},
+  {id:'gf',n:'Guildford',d:'M262 50L556 42 548 172 272 182Z',c:[410,104],k:'g',fav:'Pepperoni',time:'15–25 min',note:'Our first kitchen. Friday nights here are mostly pepperoni and garlic knots.',top:[['Pepperoni',38],['Garlic knots',24],['Margherita',15]]},
+  {id:'nw',n:'Newton',d:'M56 192L272 182 284 346 48 338Z',c:[166,232],k:'nw',fav:'Butter Chicken',time:'15–25 min',note:'Newton orders more Butter Chicken pizza than every other neighbourhood put together.',top:[['Butter Chicken',41],['Paneer Tikka',23],['Mango lassi',14]]},
+  {id:'fw',n:'Fleetwood',d:'M272 182L548 172 558 306 284 346Z',c:[420,282],k:'f',fav:'BBQ Chicken',time:'15–25 min',note:'Families with hockey practice to get to: big orders, early in the evening.',top:[['BBQ Chicken',33],['Hawaiian',22],['Caesar salad',16]]},
+  {id:'cl',n:'Cloverdale',d:'M284 346L558 306 552 486 336 496Z',c:[440,410],k:'f',fav:'Hawaiian',time:'30–40 min',note:'Pineapple wins here, and we have stopped arguing about it.',top:[['Hawaiian',36],['Pepperoni',25],['Italian soda',12]]},
+  {id:'ss',n:'South Surrey',d:'M48 338L284 346 336 496 78 504Z',c:[190,428],k:'nw',fav:'Margherita',time:'35–45 min',note:'The simplest pizza on the menu is the most ordered one by the bay.',top:[['Margherita',37],['Funghi Bianca',21],['Veggie Garden',17]]}];
+ const NS='http://www.w3.org/2000/svg',mk=(t,a)=>{const e=document.createElementNS(NS,t);for(const k in a)e.setAttribute(k,a[k]);return e};
+ const hg=$('#hoods');H.forEach((h,i)=>{const g=mk('g',{class:'hood',tabindex:'0',role:'button','aria-label':h.n+': most ordered is '+h.fav,'data-i':i});g.appendChild(mk('path',{d:h.d,filter:'url(#wob)'}));const t=mk('text',{x:h.c[0],y:h.c[1]+5});t.textContent=h.n;g.appendChild(t);hg.appendChild(g)});
+ const kg=$('#kpins');for(const id in K){const k=K[id],g=mk('g',{class:'kpin','data-k':id,transform:'translate('+k.x+' '+k.y+')'});g.appendChild(mk('circle',{class:'pr',r:9}));g.appendChild(mk('circle',{r:7}));const t=mk('text',{y:-14});t.textContent=k.n+' kitchen';g.appendChild(t);kg.appendChild(g)}
+ const route=$('#route'),sc=$('#scoot'),panel=$('#hpanel');let sel=-1,auto=true,t0=0,raf=0;
+ const run=now=>{const L=route.getTotalLength();if(L>1){const T=2600,ph=((now-t0)%(T+900))/T,q=Math.min(1,ph),e=q<.5?2*q*q:1-Math.pow(-2*q+2,2)/2,pt=route.getPointAtLength(e*L);sc.setAttribute('transform','translate('+pt.x.toFixed(1)+' '+pt.y.toFixed(1)+')')}raf=requestAnimationFrame(run)};
+ const pick=i=>{if(i===sel)return;sel=i;const h=H[i],k=K[h.k],m=MENU.find(x=>x.n===h.fav)||MENU[0],price=m.p[m.p.length-1],sz=m.p.length>1?'14"':'';
+  hg.querySelectorAll('.hood').forEach(g=>{const on=+g.dataset.i===i;g.classList.toggle('on',on);g.setAttribute('aria-pressed',on)});
+  hg.appendChild(hg.querySelector('[data-i="'+i+'"]'));
+  kg.querySelectorAll('.kpin').forEach(p=>p.classList.toggle('on',p.dataset.k===h.k));
+  const dx=h.c[0]-k.x,dy=h.c[1]-k.y,dist=Math.hypot(dx,dy)||1,off=Math.min(60,dist*.35),cx=(k.x+h.c[0])/2-dy/dist*off,cy=(k.y+h.c[1])/2+dx/dist*off;
+  route.setAttribute('d','M'+k.x+' '+k.y+'Q'+cx.toFixed(0)+' '+cy.toFixed(0)+' '+h.c[0]+' '+(h.c[1]-14));t0=performance.now();
+  sc.style.display=dist<40?'none':'';
+  const mx=Math.max(...h.top.map(x=>x[1]));
+  panel.innerHTML='<div class="hswap"><span class="hk">Most ordered in</span><h3>'+h.n+'</h3>'+
+   '<div class="hfav"><img src="'+m.img+'" alt="'+m.n+'"><div><small>Number one this month</small><b>'+m.n+'</b><button class="btn b-gold" id="hadd">Add '+(sz?sz+' ':'')+'· $'+price+'</button></div></div>'+
+   '<p class="hnote">'+h.note+'</p><div class="hdel"><span>From our '+k.n+' kitchen</span><span>Delivery '+h.time+'</span></div>'+
+   '<div class="htop">'+h.top.map((x,j)=>'<div><span>'+x[0]+'</span><span class="tr"><i class="b'+(j+1)+'" data-w="'+(x[1]/mx*100).toFixed(0)+'"></i></span><em>'+x[1]+'%</em></div>').join('')+'</div></div>';
+  requestAnimationFrame(()=>requestAnimationFrame(()=>panel.querySelectorAll('.tr i').forEach(b=>b.style.width=b.dataset.w+'%')));
+  $('#hadd').onclick=()=>add({n:m.n,o:sz,p:price})};
+ const stop=()=>{auto=false};
+ hg.addEventListener('click',e=>{const g=e.target.closest('.hood');if(g){stop();pick(+g.dataset.i)}});
+ hg.addEventListener('keydown',e=>{const g=e.target.closest('.hood');if(g&&(e.key==='Enter'||e.key===' ')){e.preventDefault();stop();pick(+g.dataset.i)}});
+ panel.addEventListener('pointerdown',stop);
+ pick(2);
+ let vis=false;new IntersectionObserver(es=>{vis=es[0].isIntersecting;cancelAnimationFrame(raf);if(vis&&!reduce){t0=performance.now();raf=requestAnimationFrame(run)}else{const L=route.getTotalLength(),pt=route.getPointAtLength(L);sc.setAttribute('transform','translate('+pt.x+' '+pt.y+')')}}).observe(svg);
+ if(!reduce)setInterval(()=>{if(auto&&vis&&!document.hidden)pick((sel+1)%H.length)},4500)}}
 /* ---------- toast ---------- */
 let tt;function toast(m){const t=$('#toast');t.textContent=m;t.classList.add('on');clearTimeout(tt);tt=setTimeout(()=>t.classList.remove('on'),1600)}
 }
